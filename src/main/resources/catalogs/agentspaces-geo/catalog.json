@@ -1,0 +1,751 @@
+{
+  "$schema": "https://a2ui.org/specification/v1_0/catalog_definition.json",
+  "protocolVersion": "1.0",
+  "catalogId": "agentspaces-geo",
+  "title": "AgentSpaces geospatial catalog",
+  "description": "The components of a page that follows objects in the world: a map of GeoFeature layers coloured by kind and severity, a details card for the selected feature, a search that flies the map to a feature, and a menu of the map's layers. An agent publishes GeoFeatures; a design binds them to a page; the renderer draws with the host's look and feel; nothing executes.",
+  "instructions": "features: a layer's rows are GeoFeatures (https://badmonkey.ai/agentspaces/a2ui-geo/v1/GeoFeature), as a design's feature binding gives them; a row that is not a GeoFeature is not drawn; colours: a feature's style, else its kind's (FeatureKind), else the layer's, else the look's categorical hues in the layers' fixed order; the status palette is reserved for severity; state: a map shares its state with the components that name it through the data model under /_geo/<map id>/: selected (the selected feature's id), focus ({id, seq}: fly to it), follow (the id the map keeps centred), hidden (the layer indexes the legend or the layer menu hides); picked (the ordered keys, at most 8, a person picked to show on the map: held in the browser's memory only, never written to a space, to storage or to the URL; inside a GeoLayout the layout holds them for every window, and a reload empties them); text: every string of a feature is drawn as text, never as markup; noCode: a component carries data paths, ids, names, and style tokens; no script, no markup, and no URL: a basemap is a name the renderer or its host knows",
+  "metadata": {
+    "extensions": {
+      "agentspaces": {
+        "version": "1",
+        "rules": {
+          "features": "a layer's rows are GeoFeatures (https://badmonkey.ai/agentspaces/a2ui-geo/v1/GeoFeature), as a design's feature binding gives them; a row that is not a GeoFeature is not drawn",
+          "colours": "a feature's style, else its kind's (FeatureKind), else the layer's, else the look's categorical hues in the layers' fixed order; the status palette is reserved for severity",
+          "state": "a map shares its state with the components that name it through the data model under /_geo/<map id>/: selected (the selected feature's id), focus ({id, seq}: fly to it), follow (the id the map keeps centred), hidden (the layer indexes the legend or the layer menu hides); picked (the ordered keys, at most 8, a person picked to show on the map: held in the browser's memory only, never written to a space, to storage or to the URL; inside a GeoLayout the layout holds them for every window, and a reload empties them)",
+          "text": "every string of a feature is drawn as text, never as markup",
+          "noCode": "a component carries data paths, ids, names, and style tokens; no script, no markup, and no URL: a basemap is a name the renderer or its host knows"
+        }
+      }
+    }
+  },
+  "components": {
+    "GeoMap": {
+      "description": "A map of GeoFeature layers: points as icons or dots, lines as paths, polygons as filled shapes with an outline; points cluster below a zoom a layer sets; a click selects a feature with a ring (in a GeoLayout, its card opens as a window), a click on empty map or Escape clears it; pans and zooms with the wheel, a pinch, the + and - buttons and keys, and rotates with a modifier; keeps its view per app in the browser; a legend that hides a layer and says when a layer is capped, and a table view of the features; with draw, a control to draw a circle or a polygon, name it, and hand it to the agent. A layer with pick reads the person's pick set: it draws only the picked features (or every feature, the picked ones in their pick hue with a halo and a label chip), the legend lists the picked keys with a remove button each and Clear, and a change of the set fits the view once. A layer with hexes draws rows that name hexes of the pure hex grid (hx:<size>:<q>,<r>) as hexagons coloured on the look's sequential ramp, the legend showing the ramp and its range; a layer with filter keeps the rows (or features) whose columns equal a value at a data model path, so a click elsewhere on the page (a heatmap's selected cell) filters the layer at once.",
+      "type": "object",
+      "properties": {
+        "component": {
+          "const": "GeoMap"
+        },
+        "layers": {
+          "type": "array",
+          "description": "the feature layers, drawn in order (the first at the bottom)",
+          "items": {
+            "type": "object",
+            "properties": {
+              "path": {
+                "type": "string",
+                "description": "the GeoFeatures of the layer in the data model; a sibling <name>Total says how many matched before the binding's max"
+              },
+              "kind": {
+                "type": "string",
+                "description": "a kind, or a prefix ending in *, to draw the features of that kind alone"
+              },
+              "label": {
+                "type": "string",
+                "description": "the layer's name in the legend and the layer menu"
+              },
+              "style": {
+                "type": "object",
+                "description": "a style in the GeoFeature's closed grammar",
+                "properties": {
+                  "color": {
+                    "$ref": "#/$defs/HexColor"
+                  },
+                  "fill": {
+                    "$ref": "#/$defs/HexColor"
+                  },
+                  "stroke": {
+                    "$ref": "#/$defs/HexColor"
+                  },
+                  "opacity": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1
+                  },
+                  "width": {
+                    "type": "number",
+                    "minimum": 1,
+                    "maximum": 8
+                  },
+                  "size": {
+                    "type": "number",
+                    "minimum": 1,
+                    "maximum": 64
+                  },
+                  "heading": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 360
+                  },
+                  "icon": {
+                    "enum": [
+                      "dot",
+                      "pin",
+                      "truck",
+                      "van",
+                      "car",
+                      "plane",
+                      "ship",
+                      "person",
+                      "arrow"
+                    ]
+                  }
+                },
+                "additionalProperties": false
+              },
+              "cluster": {
+                "type": "object",
+                "description": "points cluster into counted circles below this zoom",
+                "properties": {
+                  "below": {
+                    "$ref": "#/$defs/Zoom"
+                  }
+                },
+                "additionalProperties": false
+              },
+              "pick": {
+                "type": "object",
+                "description": "the layer reads the map's pick set (state: picked): a feature's pick key is its property by; show picked draws only the features whose key is picked, show all draws every feature and the picked ones in their pick hue (the look's categorical hue at the key's place in the set) with a white halo and a label chip at any zoom; while any key is picked the layers without pick draw at half opacity, and a feature whose key and shape another pick layer of the map already draws is drawn once; each change of the set fits the view once over the picked features of the layers whose fit is true; selecting, through the search, a feature a show-picked layer hides adds its key to the set",
+                "properties": {
+                  "by": {
+                    "type": "string",
+                    "minLength": 1,
+                    "description": "the feature property whose value is the feature's pick key"
+                  },
+                  "show": {
+                    "enum": [
+                      "picked",
+                      "all"
+                    ],
+                    "description": "picked: only the features whose key is picked; all: every feature, the picked ones recoloured"
+                  },
+                  "fit": {
+                    "type": "boolean",
+                    "default": false,
+                    "description": "a change of the pick set fits the view over this layer's picked features (with every other layer's whose fit is true)"
+                  }
+                },
+                "required": [
+                  "by",
+                  "show"
+                ],
+                "additionalProperties": false
+              },
+              "hexes": {
+                "type": "object",
+                "description": "the layer's rows are hex rows, not GeoFeatures: the column id holds a hex id of the pure hex grid (hx:<size>:<q>,<r>, HexGrid), drawn as its hexagon and filled by the column value on the look's sequential ramp (one hue, light to dark, at the layer's opacity), with the ramp and the values' range in the legend; rows that share a hex draw once, as the row with the greatest value; a row whose id is no hex id is left out; the layer's kind, when given, keeps the rows whose kind column matches it. A click selects the hex, opens its card with the row's columns, and dispatches the map's selectAction with {id, kind, hex, centre: [longitude, latitude], row}",
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "minLength": 1,
+                    "description": "the column that holds the hex id"
+                  },
+                  "value": {
+                    "type": "string",
+                    "minLength": 1,
+                    "description": "the column whose number colours the hex"
+                  },
+                  "size": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 1000000,
+                    "description": "only the hexes of this edge size (the id's own, in Web Mercator metres); every size when absent"
+                  },
+                  "label": {
+                    "type": "string",
+                    "description": "the column that names the hex in its card, the search and the table; the hex id when absent"
+                  },
+                  "card": {
+                    "type": "array",
+                    "description": "the columns the hex's card shows, in this order, each under its title (every column under its own name when absent); the selectAction's row still carries every column",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "key": {
+                          "type": "string",
+                          "minLength": 1,
+                          "description": "the column"
+                        },
+                        "title": {
+                          "type": "string",
+                          "minLength": 1,
+                          "description": "the words the card shows it under"
+                        }
+                      },
+                      "required": [
+                        "key",
+                        "title"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "minItems": 1,
+                    "maxItems": 16
+                  }
+                },
+                "required": [
+                  "id",
+                  "value"
+                ],
+                "additionalProperties": false
+              },
+              "filter": {
+                "type": "object",
+                "description": "keeps only the rows whose columns equal the value at a data model path, in the browser: an object there is compared column by column on the match columns (a row matches when each equals the object's field of the same name, as text), and a key or a list of keys is compared with the first match column (a row matches when it equals one, as text); a missing, null, blank or empty value keeps every row; a GeoFeature's columns are its properties, then its id, kind and label; the legend says how many the filter keeps",
+                "properties": {
+                  "path": {
+                    "type": "string",
+                    "pattern": "^/",
+                    "description": "the data model path whose value the rows must match (a heatmap's selected writes one)"
+                  },
+                  "match": {
+                    "oneOf": [
+                      {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      {
+                        "type": "array",
+                        "items": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "minItems": 1,
+                        "uniqueItems": true
+                      }
+                    ],
+                    "description": "the column, or the columns, compared with the value at path"
+                  }
+                },
+                "required": [
+                  "path",
+                  "match"
+                ],
+                "additionalProperties": false
+              },
+              "labels": {
+                "type": "object",
+                "description": "which of the layer's point labels the map draws (the features themselves always draw, and the selected and the hovered feature's label always shows): filter keeps the labels of the features whose columns equal the value at a data model path, by the filter's rule (a missing, null, blank or empty value keeps every label); hideWhileOpen names GeoLayout windows by their page, and while any of them is open the layer shows no other label. Every map keeps a label inside the part of the map no docked window covers",
+                "properties": {
+                  "filter": {
+                    "type": "object",
+                    "description": "the labels shown are those of the features whose columns equal the value at path, compared as the layer's filter compares",
+                    "properties": {
+                      "path": {
+                        "type": "string",
+                        "pattern": "^/",
+                        "description": "the data model path whose value the features must match to show their labels"
+                      },
+                      "match": {
+                        "oneOf": [
+                          {
+                            "type": "string",
+                            "minLength": 1
+                          },
+                          {
+                            "type": "array",
+                            "items": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "minItems": 1,
+                            "uniqueItems": true
+                          }
+                        ],
+                        "description": "the column, or the columns, compared with the value at path"
+                      }
+                    },
+                    "required": [
+                      "path",
+                      "match"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "hideWhileOpen": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "minItems": 1,
+                    "maxItems": 16,
+                    "uniqueItems": true,
+                    "description": "the pages of the GeoLayout's windows while any of which is open the layer shows only the selected and the hovered feature's label"
+                  }
+                },
+                "additionalProperties": false
+              },
+              "fitNew": {
+                "type": "boolean",
+                "default": false,
+                "description": "a feature whose id the layer did not hold at the map's last drawing fits the view once over the new features (a data set shown again, a new extent); the first drawing, a fly the person just asked for and a feature the layer held before move nothing"
+              }
+            },
+            "required": [
+              "path"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "kinds": {
+          "type": "string",
+          "description": "a path to the app's FeatureKind entries: each kind's legend name, default style, and the fields its card shows first"
+        },
+        "home": {
+          "type": "object",
+          "description": "the view the map opens on and returns to with Home",
+          "properties": {
+            "center": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 2,
+              "maxItems": 2,
+              "description": "[longitude, latitude], as GeoJSON"
+            },
+            "zoom": {
+              "$ref": "#/$defs/Zoom"
+            }
+          },
+          "additionalProperties": false
+        },
+        "basemap": {
+          "type": "string",
+          "description": "a basemap the renderer knows by name (osm, osm-dark, plain, or one its host registers); empty for the look's default"
+        },
+        "selectAction": {
+          "type": "string",
+          "description": "dispatched with the feature's id and kind when a person selects it"
+        },
+        "draw": {
+          "type": "object",
+          "description": "a control that lets a person draw an area on the map and name it, for the agent to keep. Circle: press at the centre and drag, or click a second point, to set the radius, shown in m or km while drawing. Polygon: click each corner; a double-click, Enter, or a click on the first corner closes it; Backspace removes the last corner; Escape cancels at any point. With the map focused, \"draw at the map's centre\" makes a circle at the current centre with a radius field, the way in by keyboard. Then an inline name field (required, 1 to 80 characters, plain text) with Save and Cancel. Save dispatches the action with {shape: circle or polygon, name, geometry: a GeoJSON Polygon whose ring is closed, center: [longitude, latitude] and radiusMeters for a circle}; a circle travels as a 64-vertex polygon; coordinates are rounded to 6 decimals. Everything drawn, the name too, renders as text, never as markup. While drawing, the shape shows as an overlay; after Save the overlay clears, and the feature the agent publishes is what stays.",
+          "properties": {
+            "action": {
+              "type": "string",
+              "minLength": 1,
+              "description": "dispatched on Save with the shape, its name and its geometry; the agent validates every field before it keeps the area"
+            },
+            "shapes": {
+              "type": "array",
+              "items": {
+                "enum": [
+                  "circle",
+                  "polygon"
+                ]
+              },
+              "minItems": 1,
+              "uniqueItems": true,
+              "default": [
+                "circle",
+                "polygon"
+              ],
+              "description": "the shapes the control offers; both when absent"
+            },
+            "label": {
+              "type": "string",
+              "default": "Draw an area",
+              "description": "the control's words"
+            },
+            "maxVertices": {
+              "type": "integer",
+              "minimum": 3,
+              "maximum": 200,
+              "default": 100,
+              "description": "the most corners a polygon takes; the control stops adding corners there"
+            }
+          },
+          "required": [
+            "action"
+          ],
+          "additionalProperties": false
+        },
+        "details": {
+          "type": "boolean",
+          "description": "in a GeoLayout, the map opens the selected feature's card as a window of its own",
+          "default": true
+        },
+        "timeSlider": {
+          "type": "boolean",
+          "description": "a slider over the features' times: the map shows the features of a window that ends where the person drags it",
+          "default": false
+        },
+        "legend": {
+          "type": "boolean",
+          "default": true
+        },
+        "legendToggle": {
+          "type": "object",
+          "description": "a button that shows or hides the legend's layer entries (each layer's swatch, name and count), so a map of many layers keeps its foot clear: in a GeoLayout it draws as the last item of the bar's menu, its label under the chart icon; elsewhere at the start of the legend. It is a toggle (pressed while the entries show) that names the entries it controls; the person's choice is kept per page in the browser and wins over hidden. The legend's Picked group, Home, Table and its notes stay either way, and an entry still hides or shows its own layer. A map with legend false draws no toggle.",
+          "properties": {
+            "label": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 24,
+              "default": "Layers",
+              "description": "the button's words"
+            },
+            "hidden": {
+              "type": "boolean",
+              "default": false,
+              "description": "the entries start hidden, until the person shows them"
+            }
+          },
+          "additionalProperties": false
+        },
+        "table": {
+          "type": "boolean",
+          "description": "a table view of each layer's features, the dataviz rule",
+          "default": true
+        },
+        "transition": {
+          "type": "integer",
+          "description": "milliseconds a point takes from its previous position to its newest",
+          "default": 1000
+        },
+        "id": {
+          "$ref": "#/$defs/ComponentId",
+          "description": "the component's id, unique on its surface"
+        },
+        "@catalogId": {
+          "$ref": "#/$defs/CatalogId"
+        },
+        "@accessibility": {
+          "$ref": "#/$defs/AccessibilityAttributes"
+        },
+        "@metadata": {
+          "$ref": "#/$defs/ComponentMetadata"
+        }
+      },
+      "required": [
+        "component",
+        "layers"
+      ],
+      "additionalProperties": false
+    },
+    "FeatureCard": {
+      "description": "The details of the map's selected feature: its label, kind, severity, how long ago it was observed, and its properties, the fields its kind names first, every value drawn as text; Centre, Follow, Copy id, and Ask, which puts About <label> (<id>) in a chat's box; it follows the feature's updates and says when the feature is gone.",
+      "type": "object",
+      "properties": {
+        "component": {
+          "const": "FeatureCard"
+        },
+        "map": {
+          "$ref": "#/$defs/ComponentId",
+          "description": "the id of the GeoMap whose selection the card shows"
+        },
+        "ask": {
+          "$ref": "#/$defs/ComponentId",
+          "description": "the id of the Chat whose box Ask fills (on this surface, or <surface>/<id>); empty for the chat the page last showed"
+        },
+        "fields": {
+          "$ref": "#/$defs/FieldNames",
+          "description": "the properties shown first when the feature's kind names none"
+        },
+        "id": {
+          "$ref": "#/$defs/ComponentId",
+          "description": "the component's id, unique on its surface"
+        },
+        "@catalogId": {
+          "$ref": "#/$defs/CatalogId"
+        },
+        "@accessibility": {
+          "$ref": "#/$defs/AccessibilityAttributes"
+        },
+        "@metadata": {
+          "$ref": "#/$defs/ComponentMetadata"
+        }
+      },
+      "required": [
+        "component",
+        "map"
+      ],
+      "additionalProperties": false
+    },
+    "FeatureSearch": {
+      "description": "A search box over the map's features: by label, id and the named properties, as a person types, ignoring case and accents, with up to ten results showing the kind and the label; picking one, or Enter for the first, flies the map to it and selects it; in a GeoLayout it draws in the top bar.",
+      "type": "object",
+      "properties": {
+        "component": {
+          "const": "FeatureSearch"
+        },
+        "map": {
+          "$ref": "#/$defs/ComponentId",
+          "description": "the id of the GeoMap whose features the box searches"
+        },
+        "fields": {
+          "$ref": "#/$defs/FieldNames",
+          "description": "the properties searched beside the label and the id"
+        },
+        "placeholder": {
+          "type": "string",
+          "default": "Search the map"
+        },
+        "id": {
+          "$ref": "#/$defs/ComponentId",
+          "description": "the component's id, unique on its surface"
+        },
+        "@catalogId": {
+          "$ref": "#/$defs/CatalogId"
+        },
+        "@accessibility": {
+          "$ref": "#/$defs/AccessibilityAttributes"
+        },
+        "@metadata": {
+          "$ref": "#/$defs/ComponentMetadata"
+        }
+      },
+      "required": [
+        "component",
+        "map"
+      ],
+      "additionalProperties": false
+    },
+    "Watchbox": {
+      "description": "A list of the features at a path, newest first by when each was observed: the severity as a ring and a word, the label in full (up to four lines, the whole of it in the row's title and accessible name), and a meta line with the kind, the property line the design names and the age. A new arrival slides in at the top with the look's highlight, or, when the person scrolled down, a pill says how many are new. A click on a row selects its feature, and the map flies to it and opens its card. It may watch an area (a box, or a polygon feature), listing the features inside it, drawing the area on the map, and marking a feature's arrival inside as an entry. A row the design marks done (done.field) is drawn calmer and keeps only the actions done.keep names. A row action with pick, in place of a dispatch, sets the map's pick set to the keys a feature property lists. It says when nothing has come yet (emptyText, else that it waits), and when the feed stopped. With sort, the rows keep the order of a feature property instead.",
+      "type": "object",
+      "properties": {
+        "component": {
+          "const": "Watchbox"
+        },
+        "path": {
+          "type": "string",
+          "description": "the GeoFeatures the watchbox lists (a feature binding's rows)"
+        },
+        "kind": {
+          "type": "string",
+          "description": "a kind, or a prefix ending in *, to list the features of that kind alone"
+        },
+        "label": {
+          "type": "string",
+          "description": "what the watchbox waits for, in \"Nothing yet. Waiting for <label>\"; the kind when empty"
+        },
+        "fields": {
+          "$ref": "#/$defs/FieldNames",
+          "description": "the properties on each row's second line"
+        },
+        "max": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 5000,
+          "default": 200
+        },
+        "map": {
+          "$ref": "#/$defs/ComponentId",
+          "description": "the id of a GeoMap on this surface a row selects on; in a GeoLayout, the layout's map"
+        },
+        "area": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "minItems": 4,
+          "maxItems": 4,
+          "description": "a box [west, south, east, north] the watchbox watches"
+        },
+        "areaFeature": {
+          "type": "string",
+          "description": "the id of a polygon feature the watchbox watches, at its path or at areaPath"
+        },
+        "areaPath": {
+          "type": "string",
+          "description": "where the area's polygon feature is, when it is not at the watchbox's path"
+        },
+        "actions": {
+          "type": "array",
+          "description": "row actions, dispatched with the feature's id and kind; an action with pick sets the pick set instead",
+          "items": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "label": {
+                "type": "string"
+              },
+              "pick": {
+                "type": "object",
+                "description": "in place of a dispatch: sets the map's pick set (state: picked) to the first eight keys of the feature property from (a list of keys, or one key), in its order; inside a GeoLayout the keys that no select table of the layout lists are left out, and a polite announcement names the keys shown and those left out",
+                "properties": {
+                  "from": {
+                    "type": "string",
+                    "minLength": 1,
+                    "description": "the feature property that lists the keys"
+                  }
+                },
+                "required": [
+                  "from"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "required": [
+              "name",
+              "label"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "expectSeconds": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "how often the feed is expected to change; past twice this the watchbox says the feed stopped"
+        },
+        "done": {
+          "type": "object",
+          "description": "rows that are dealt with: a row whose feature property field is truthy is drawn calmer (muted, its severity ring outlined rather than filled), shows the property's value on its meta line, and keeps only the row actions named in keep (none when keep is absent)",
+          "properties": {
+            "field": {
+              "type": "string",
+              "minLength": 1,
+              "description": "the feature property that marks a row done when truthy (true, a non-empty string, a non-zero number)"
+            },
+            "keep": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "uniqueItems": true,
+              "description": "the names of the row actions a done row keeps"
+            }
+          },
+          "required": [
+            "field"
+          ],
+          "additionalProperties": false
+        },
+        "emptyText": {
+          "type": "string",
+          "description": "what the watchbox says while it lists nothing, in place of \"All quiet. Nothing yet. Waiting for <label>.\""
+        },
+        "sort": {
+          "type": "string",
+          "minLength": 1,
+          "description": "the rows' order in place of newest first: a feature property, a leading - for descending (-score lists the highest score first); numbers by value, other values as text, a feature without the property last, ties newest first"
+        },
+        "id": {
+          "$ref": "#/$defs/ComponentId",
+          "description": "the component's id, unique on its surface"
+        },
+        "@catalogId": {
+          "$ref": "#/$defs/CatalogId"
+        },
+        "@accessibility": {
+          "$ref": "#/$defs/AccessibilityAttributes"
+        },
+        "@metadata": {
+          "$ref": "#/$defs/ComponentMetadata"
+        }
+      },
+      "required": [
+        "component",
+        "path"
+      ],
+      "additionalProperties": false
+    },
+    "LayerMenu": {
+      "description": "A menu of the map's layers: a toggle each, the count of features, and a note when a layer holds fewer than matched.",
+      "type": "object",
+      "properties": {
+        "component": {
+          "const": "LayerMenu"
+        },
+        "map": {
+          "$ref": "#/$defs/ComponentId",
+          "description": "the id of the GeoMap whose layers the menu lists"
+        },
+        "label": {
+          "type": "string",
+          "default": "Layers"
+        },
+        "id": {
+          "$ref": "#/$defs/ComponentId",
+          "description": "the component's id, unique on its surface"
+        },
+        "@catalogId": {
+          "$ref": "#/$defs/CatalogId"
+        },
+        "@accessibility": {
+          "$ref": "#/$defs/AccessibilityAttributes"
+        },
+        "@metadata": {
+          "$ref": "#/$defs/ComponentMetadata"
+        }
+      },
+      "required": [
+        "component",
+        "map"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "$defs": {
+    "anyComponent": {
+      "oneOf": [
+        {
+          "$ref": "#/components/GeoMap"
+        },
+        {
+          "$ref": "#/components/FeatureCard"
+        },
+        {
+          "$ref": "#/components/FeatureSearch"
+        },
+        {
+          "$ref": "#/components/Watchbox"
+        },
+        {
+          "$ref": "#/components/LayerMenu"
+        }
+      ],
+      "discriminator": {
+        "propertyName": "component"
+      }
+    },
+    "anyFunction": {
+      "description": "This catalog declares no functions of its own; a surface calls the basic catalog's functions, so no function call validates against this catalog alone.",
+      "not": {}
+    },
+    "ComponentId": {
+      "type": "string",
+      "description": "The id of a component on the same surface (A2UI 1.0's ComponentId): a component's own id, or the id of the child, the menu or the map it names."
+    },
+    "CatalogId": {
+      "type": "string",
+      "description": "The catalog ID for this component, overriding any surface-level default catalogId (A2UI 1.0's ComponentCommon)."
+    },
+    "AccessibilityAttributes": {
+      "$ref": "https://a2ui.org/specification/v1_0/common_types.json#/$defs/AccessibilityAttributes",
+      "description": "A2UI 1.0's accessibility attributes: a label and a description for assistive technologies."
+    },
+    "ComponentMetadata": {
+      "type": "object",
+      "description": "Optional component-level metadata for vendor extensions, written as the component's @metadata key (A2UI 1.0's ComponentCommon).",
+      "properties": {
+        "extensions": {
+          "$ref": "https://a2ui.org/specification/v1_0/common_types.json#/$defs/Extensions"
+        }
+      },
+      "additionalProperties": false
+    },
+    "HexColor": {
+      "type": "string",
+      "pattern": "^#[0-9a-fA-F]{6}$",
+      "description": "a colour as #rrggbb, never a CSS expression"
+    },
+    "Zoom": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 22,
+      "description": "a web map zoom level from 0 to 22"
+    },
+    "FieldNames": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "names of a GeoFeature's properties"
+    }
+  }
+}

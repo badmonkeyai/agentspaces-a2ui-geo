@@ -1,0 +1,3020 @@
+{
+  "surfaces" : [ {
+    "catalogId" : "agentspaces-geo",
+    "envelopes" : [ {
+      "createSurface" : {
+        "catalogId" : "agentspaces-geo",
+        "surfaceId" : "geoGeoMap"
+      },
+      "version" : "1.0"
+    }, {
+      "updateComponents" : {
+        "components" : [ {
+          "children" : [ "harbour" ],
+          "component" : "Column",
+          "id" : "root"
+        }, {
+          "component" : "GeoMap",
+          "home" : {
+            "center" : [ -3.0, 53.4 ],
+            "zoom" : 12.0
+          },
+          "id" : "harbour",
+          "layers" : [ {
+            "kind" : "area.berth",
+            "label" : "Berths",
+            "path" : "/berths"
+          }, {
+            "cluster" : {
+              "below" : 9
+            },
+            "kind" : "track.ship*",
+            "label" : "Ships",
+            "path" : "/ships",
+            "style" : {
+              "icon" : "ship"
+            }
+          } ]
+        } ],
+        "surfaceId" : "geoGeoMap"
+      },
+      "version" : "1.0"
+    }, {
+      "updateDataModel" : {
+        "path" : "/",
+        "surfaceId" : "geoGeoMap",
+        "value" : {
+          "berths" : [ {
+            "_at" : "2026-11-12T09:14:03Z",
+            "_type" : "GeoFeature",
+            "at" : "2026-11-12T09:14:03Z",
+            "geometry" : {
+              "coordinates" : [ [ [ -3.01, 53.4 ], [ -3.0, 53.4 ], [ -3.0, 53.41 ], [ -3.01, 53.41 ], [ -3.01, 53.4 ] ] ],
+              "type" : "Polygon"
+            },
+            "id" : "berth4",
+            "kind" : "area.berth",
+            "label" : "Berth 4",
+            "properties" : { },
+            "schemaVersion" : 1,
+            "style" : {
+              "fill" : "#29261e",
+              "opacity" : 0.6,
+              "stroke" : "#9a8139"
+            },
+            "type" : "Feature"
+          } ],
+          "berthsTotal" : 1,
+          "ships" : [ {
+            "_at" : "2026-11-12T09:14:03Z",
+            "_type" : "GeoFeature",
+            "at" : "2026-11-12T09:14:03Z",
+            "geometry" : {
+              "coordinates" : [ -3.0123, 53.4087 ],
+              "type" : "Point"
+            },
+            "id" : "ship217",
+            "kind" : "track.ship.cargo",
+            "label" : "MV Northgate",
+            "properties" : {
+              "destination" : "Berth 4",
+              "mmsi" : "235012345",
+              "speed_kn" : 11.2
+            },
+            "schemaVersion" : 1,
+            "severity" : "info",
+            "style" : {
+              "heading" : 74
+            },
+            "type" : "Feature"
+          }, {
+            "_at" : "2026-11-12T09:14:03Z",
+            "_type" : "GeoFeature",
+            "at" : "2026-11-12T09:14:03Z",
+            "geometry" : {
+              "coordinates" : [ -3.05, 53.45 ],
+              "type" : "Point"
+            },
+            "id" : "ship340",
+            "kind" : "track.ship.tanker",
+            "label" : "Saint Brendan",
+            "properties" : {
+              "mmsi" : "235099876",
+              "speed_kn" : 0.4
+            },
+            "schemaVersion" : 1,
+            "severity" : "warning",
+            "style" : { },
+            "type" : "Feature"
+          } ],
+          "shipsTotal" : 2
+        }
+      },
+      "version" : "1.0"
+    } ],
+    "expectText" : [ "Ships", "Berths", "MV Northgate", "Saint Brendan", "Berth 4" ],
+    "name" : "GeoMap",
+    "state" : "full",
+    "surfaceId" : "geoGeoMap"
+  }, {
+    "catalogId" : "agentspaces-geo",
+    "envelopes" : [ {
+      "createSurface" : {
+        "catalogId" : "agentspaces-geo",
+        "surfaceId" : "geoGeoMap-empty"
+      },
+      "version" : "1.0"
+    }, {
+      "updateComponents" : {
+        "components" : [ {
+          "children" : [ "harbour" ],
+          "component" : "Column",
+          "id" : "root"
+        }, {
+          "component" : "GeoMap",
+          "home" : {
+            "center" : [ -3.0, 53.4 ],
+            "zoom" : 12.0
+          },
+          "id" : "harbour",
+          "layers" : [ {
+            "kind" : "area.berth",
+            "label" : "Berths",
+            "path" : "/berths"
+          }, {
+            "cluster" : {
+              "below" : 9
+            },
+            "kind" : "track.ship*",
+            "label" : "Ships",
+            "path" : "/ships",
+            "style" : {
+              "icon" : "ship"
+            }
+          } ]
+        } ],
+        "surfaceId" : "geoGeoMap-empty"
+      },
+      "version" : "1.0"
+    }, {
+      "updateDataModel" : {
+        "path" : "/",
+        "surfaceId" : "geoGeoMap-empty",
+        "value" : {
+          "berths" : [ ],
+          "berthsTotal" : 0,
+          "ships" : [ ],
+          "shipsTotal" : 0
+        }
+      },
+      "version" : "1.0"
+    } ],
+    "expectText" : [ "Ships", "Berths", "No feature yet" ],
+    "name" : "GeoMap",
+    "state" : "empty",
+    "surfaceId" : "geoGeoMap-empty"
+  }, {
+    "catalogId" : "agentspaces-geo",
+    "envelopes" : [ {
+      "createSurface" : {
+        "catalogId" : "agentspaces-geo",
+        "surfaceId" : "geoGeoMap-loading"
+      },
+      "version" : "1.0"
+    }, {
+      "updateComponents" : {
+        "components" : [ {
+          "children" : [ "harbour" ],
+          "component" : "Column",
+          "id" : "root"
+        }, {
+          "component" : "GeoMap",
+          "home" : {
+            "center" : [ -3.0, 53.4 ],
+            "zoom" : 12.0
+          },
+          "id" : "harbour",
+          "layers" : [ {
+            "kind" : "area.berth",
+            "label" : "Berths",
+            "path" : "/berths"
+          }, {
+            "cluster" : {
+              "below" : 9
+            },
+            "kind" : "track.ship*",
+            "label" : "Ships",
+            "path" : "/ships",
+            "style" : {
+              "icon" : "ship"
+            }
+          } ]
+        } ],
+        "surfaceId" : "geoGeoMap-loading"
+      },
+      "version" : "1.0"
+    }, {
+      "updateDataModel" : {
+        "path" : "/",
+        "surfaceId" : "geoGeoMap-loading",
+        "value" : { }
+      },
+      "version" : "1.0"
+    } ],
+    "expectText" : [ "Ships", "Berths", "Loading the features" ],
+    "name" : "GeoMap",
+    "state" : "loading",
+    "surfaceId" : "geoGeoMap-loading"
+  }, {
+    "catalogId" : "agentspaces-geo",
+    "envelopes" : [ {
+      "createSurface" : {
+        "catalogId" : "agentspaces-geo",
+        "surfaceId" : "geoGeoMap-error"
+      },
+      "version" : "1.0"
+    }, {
+      "updateComponents" : {
+        "components" : [ {
+          "children" : [ "harbour" ],
+          "component" : "Column",
+          "id" : "root"
+        }, {
+          "component" : "GeoMap",
+          "home" : {
+            "center" : [ -3.0, 53.4 ],
+            "zoom" : 12.0
+          },
+          "id" : "harbour",
+          "layers" : [ {
+            "kind" : "area.berth",
+            "label" : "Berths",
+            "path" : "/berths"
+          }, {
+            "cluster" : {
+              "below" : 9
+            },
+            "kind" : "track.ship*",
+            "label" : "Ships",
+            "path" : "/ships",
+            "style" : {
+              "icon" : "ship"
+            }
+          } ]
+        } ],
+        "surfaceId" : "geoGeoMap-error"
+      },
+      "version" : "1.0"
+    }, {
+      "updateDataModel" : {
+        "path" : "/",
+        "surfaceId" : "geoGeoMap-error",
+        "value" : {
+          "berths" : [ {
+            "_at" : "2026-11-12T09:14:03Z",
+            "_type" : "GeoFeature",
+            "at" : "2026-11-12T09:14:03Z",
+            "geometry" : {
+              "coordinates" : [ [ [ -3.01, 53.4 ], [ -3.0, 53.4 ], [ -3.0, 53.41 ], [ -3.01, 53.41 ], [ -3.01, 53.4 ] ] ],
+              "type" : "Polygon"
+            },
+            "id" : "berth4",
+            "kind" : "area.berth",
+            "label" : "Berth 4",
+            "properties" : { },
+            "schemaVersion" : 1,
+            "style" : {
+              "fill" : "#29261e",
+              "opacity" : 0.6,
+              "stroke" : "#9a8139"
+            },
+            "type" : "Feature"
+          } ],
+          "berthsTotal" : 1,
+          "ships" : "not a list"
+        }
+      },
+      "version" : "1.0"
+    } ],
+    "expectText" : [ "Ships", "Berth 4", "Unavailable", "/ships" ],
+    "name" : "GeoMap",
+    "state" : "error",
+    "surfaceId" : "geoGeoMap-error"
+  }, {
+    "catalogId" : "agentspaces-geo",
+    "envelopes" : [ {
+      "createSurface" : {
+        "catalogId" : "agentspaces-geo",
+        "surfaceId" : "geoGeoMap-picked"
+      },
+      "version" : "1.0"
+    }, {
+      "updateComponents" : {
+        "components" : [ {
+          "children" : [ "harbour" ],
+          "component" : "Column",
+          "id" : "root"
+        }, {
+          "component" : "GeoMap",
+          "home" : {
+            "center" : [ -3.0, 53.4 ],
+            "zoom" : 12.0
+          },
+          "id" : "harbour",
+          "layers" : [ {
+            "kind" : "area.berth",
+            "label" : "Berths",
+            "path" : "/berths"
+          }, {
+            "cluster" : {
+              "below" : 9
+            },
+            "kind" : "track.ship*",
+            "label" : "Ships",
+            "path" : "/ships",
+            "pick" : {
+              "by" : "mmsi",
+              "fit" : true,
+              "show" : "all"
+            },
+            "style" : {
+              "icon" : "ship"
+            }
+          } ]
+        } ],
+        "surfaceId" : "geoGeoMap-picked"
+      },
+      "version" : "1.0"
+    }, {
+      "updateDataModel" : {
+        "path" : "/",
+        "surfaceId" : "geoGeoMap-picked",
+        "value" : {
+          "_geo" : {
+            "harbour" : {
+              "picked" : [ "235012345" ]
+            }
+          },
+          "berths" : [ {
+            "_at" : "2026-11-12T09:14:03Z",
+            "_type" : "GeoFeature",
+            "at" : "2026-11-12T09:14:03Z",
+            "geometry" : {
+              "coordinates" : [ [ [ -3.01, 53.4 ], [ -3.0, 53.4 ], [ -3.0, 53.41 ], [ -3.01, 53.41 ], [ -3.01, 53.4 ] ] ],
+              "type" : "Polygon"
+            },
+            "id" : "berth4",
+            "kind" : "area.berth",
+            "label" : "Berth 4",
+            "properties" : { },
+            "schemaVersion" : 1,
+            "style" : {
+              "fill" : "#29261e",
+              "opacity" : 0.6,
+              "stroke" : "#9a8139"
+            },
+            "type" : "Feature"
+          } ],
+          "berthsTotal" : 1,
+          "ships" : [ {
+            "_at" : "2026-11-12T09:14:03Z",
+            "_type" : "GeoFeature",
+            "at" : "2026-11-12T09:14:03Z",
+            "geometry" : {
+              "coordinates" : [ -3.0123, 53.4087 ],
+              "type" : "Point"
+            },
+            "id" : "ship217",
+            "kind" : "track.ship.cargo",
+            "label" : "MV Northgate",
+            "properties" : {
+              "destination" : "Berth 4",
+              "mmsi" : "235012345",
+              "speed_kn" : 11.2
+            },
+            "schemaVersion" : 1,
+            "severity" : "info",
+            "style" : {
+              "heading" : 74
+            },
+            "type" : "Feature"
+          }, {
+            "_at" : "2026-11-12T09:14:03Z",
+            "_type" : "GeoFeature",
+            "at" : "2026-11-12T09:14:03Z",
+            "geometry" : {
+              "coordinates" : [ -3.05, 53.45 ],
+              "type" : "Point"
+            },
+            "id" : "ship340",
+            "kind" : "track.ship.tanker",
+            "label" : "Saint Brendan",
+            "properties" : {
+              "mmsi" : "235099876",
+              "speed_kn" : 0.4
+            },
+            "schemaVersion" : 1,
+            "severity" : "warning",
+            "style" : { },
+            "type" : "Feature"
+          } ],
+          "shipsTotal" : 2
+        }
+      },
+      "version" : "1.0"
+    } ],
+    "expectText" : [ "Ships", "Picked", "235012345", "Clear" ],
+    "name" : "GeoMap",
+    "state" : "picked",
+    "surfaceId" : "geoGeoMap-picked"
+  }, {
+    "catalogId" : "agentspaces-geo",
+    "envelopes" : [ {
+      "createSurface" : {
+        "catalogId" : "agentspaces-geo",
+        "surfaceId" : "geoGeoMap-legend-toggle"
+      },
+      "version" : "1.0"
+    }, {
+      "updateComponents" : {
+        "components" : [ {
+          "children" : [ "harbour" ],
+          "component" : "Column",
+          "id" : "root"
+        }, {
+          "component" : "GeoMap",
+          "home" : {
+            "center" : [ -3.0, 53.4 ],
+            "zoom" : 12.0
+          },
+          "id" : "harbour",
+          "layers" : [ {
+            "kind" : "area.berth",
+            "label" : "Berths",
+            "path" : "/berths"
+          }, {
+            "cluster" : {
+              "below" : 9
+            },
+            "kind" : "track.ship*",
+            "label" : "Ships",
+            "path" : "/ships",
+            "style" : {
+              "icon" : "ship"
+            }
+          } ],
+          "legendToggle" : {
+            "hidden" : true,
+            "label" : "Stats"
+          }
+        } ],
+        "surfaceId" : "geoGeoMap-legend-toggle"
+      },
+      "version" : "1.0"
+    }, {
+      "updateDataModel" : {
+        "path" : "/",
+        "surfaceId" : "geoGeoMap-legend-toggle",
+        "value" : {
+          "berths" : [ {
+            "_at" : "2026-11-12T09:14:03Z",
+            "_type" : "GeoFeature",
+            "at" : "2026-11-12T09:14:03Z",
+            "geometry" : {
+              "coordinates" : [ [ [ -3.01, 53.4 ], [ -3.0, 53.4 ], [ -3.0, 53.41 ], [ -3.01, 53.41 ], [ -3.01, 53.4 ] ] ],
+              "type" : "Polygon"
+            },
+            "id" : "berth4",
+            "kind" : "area.berth",
+            "label" : "Berth 4",
+            "properties" : { },
+            "schemaVersion" : 1,
+            "style" : {
+              "fill" : "#29261e",
+              "opacity" : 0.6,
+              "stroke" : "#9a8139"
+            },
+            "type" : "Feature"
+          } ],
+          "berthsTotal" : 1,
+          "ships" : [ {
+            "_at" : "2026-11-12T09:14:03Z",
+            "_type" : "GeoFeature",
+            "at" : "2026-11-12T09:14:03Z",
+            "geometry" : {
+              "coordinates" : [ -3.0123, 53.4087 ],
+              "type" : "Point"
+            },
+            "id" : "ship217",
+            "kind" : "track.ship.cargo",
+            "label" : "MV Northgate",
+            "properties" : {
+              "destination" : "Berth 4",
+              "mmsi" : "235012345",
+              "speed_kn" : 11.2
+            },
+            "schemaVersion" : 1,
+            "severity" : "info",
+            "style" : {
+              "heading" : 74
+            },
+            "type" : "Feature"
+          }, {
+            "_at" : "2026-11-12T09:14:03Z",
+            "_type" : "GeoFeature",
+            "at" : "2026-11-12T09:14:03Z",
+            "geometry" : {
+              "coordinates" : [ -3.05, 53.45 ],
+              "type" : "Point"
+            },
+            "id" : "ship340",
+            "kind" : "track.ship.tanker",
+            "label" : "Saint Brendan",
+            "properties" : {
+              "mmsi" : "235099876",
+              "speed_kn" : 0.4
+            },
+            "schemaVersion" : 1,
+            "severity" : "warning",
+            "style" : { },
+            "type" : "Feature"
+          } ],
+          "shipsTotal" : 2
+        }
+      },
+      "version" : "1.0"
+    } ],
+    "expectText" : [ "Stats", "MV Northgate", "Berth 4" ],
+    "name" : "GeoMap",
+    "state" : "legend-toggle",
+    "surfaceId" : "geoGeoMap-legend-toggle"
+  }, {
+    "catalogId" : "agentspaces-geo",
+    "envelopes" : [ {
+      "createSurface" : {
+        "catalogId" : "agentspaces-geo",
+        "surfaceId" : "geoGeoMap-hexes"
+      },
+      "version" : "1.0"
+    }, {
+      "updateComponents" : {
+        "components" : [ {
+          "children" : [ "busyMap" ],
+          "component" : "Column",
+          "id" : "root"
+        }, {
+          "component" : "GeoMap",
+          "home" : {
+            "center" : [ -3.0, 53.4 ],
+            "zoom" : 12.0
+          },
+          "id" : "busyMap",
+          "layers" : [ {
+            "hexes" : {
+              "id" : "cell",
+              "label" : "name",
+              "size" : 600,
+              "value" : "busy"
+            },
+            "label" : "Busy areas",
+            "path" : "/busy",
+            "style" : {
+              "opacity" : 0.3
+            }
+          }, {
+            "filter" : {
+              "match" : "hour",
+              "path" : "/hour"
+            },
+            "hexes" : {
+              "id" : "cell",
+              "label" : "name",
+              "size" : 225,
+              "value" : "busy"
+            },
+            "label" : "Busy places",
+            "path" : "/busy",
+            "style" : {
+              "opacity" : 0.6
+            }
+          } ],
+          "selectAction" : "place.open"
+        } ],
+        "surfaceId" : "geoGeoMap-hexes"
+      },
+      "version" : "1.0"
+    }, {
+      "updateDataModel" : {
+        "path" : "/",
+        "surfaceId" : "geoGeoMap-hexes",
+        "value" : {
+          "busy" : [ {
+            "busy" : 0.9,
+            "cell" : "hx:225:-11312,20913",
+            "hour" : "09",
+            "name" : "Pier Head"
+          }, {
+            "busy" : 0.9,
+            "cell" : "hx:600:-4242,7842",
+            "hour" : "09",
+            "name" : "Pier Head"
+          }, {
+            "busy" : 0.4,
+            "cell" : "hx:225:-11323,20916",
+            "hour" : "09",
+            "name" : "Seacombe"
+          }, {
+            "busy" : 0.4,
+            "cell" : "hx:600:-4246,7843",
+            "hour" : "09",
+            "name" : "Seacombe"
+          }, {
+            "busy" : 0.7,
+            "cell" : "hx:225:-11310,20911",
+            "hour" : "10",
+            "name" : "Albert Dock"
+          }, {
+            "busy" : 0.7,
+            "cell" : "hx:600:-4241,7841",
+            "hour" : "10",
+            "name" : "Albert Dock"
+          } ],
+          "hour" : "09"
+        }
+      },
+      "version" : "1.0"
+    } ],
+    "expectText" : [ "Busy areas", "Busy places", "Pier Head", "Seacombe" ],
+    "name" : "GeoMap",
+    "state" : "hexes",
+    "surfaceId" : "geoGeoMap-hexes"
+  }, {
+    "catalogId" : "agentspaces-geo",
+    "envelopes" : [ {
+      "createSurface" : {
+        "catalogId" : "agentspaces-geo",
+        "surfaceId" : "geoGeoMap-hexes-empty"
+      },
+      "version" : "1.0"
+    }, {
+      "updateComponents" : {
+        "components" : [ {
+          "children" : [ "busyMap" ],
+          "component" : "Column",
+          "id" : "root"
+        }, {
+          "component" : "GeoMap",
+          "home" : {
+            "center" : [ -3.0, 53.4 ],
+            "zoom" : 12.0
+          },
+          "id" : "busyMap",
+          "layers" : [ {
+            "hexes" : {
+              "id" : "cell",
+              "label" : "name",
+              "size" : 600,
+              "value" : "busy"
+            },
+            "label" : "Busy areas",
+            "path" : "/busy",
+            "style" : {
+              "opacity" : 0.3
+            }
+          }, {
+            "filter" : {
+              "match" : "hour",
+              "path" : "/hour"
+            },
+            "hexes" : {
+              "id" : "cell",
+              "label" : "name",
+              "size" : 225,
+              "value" : "busy"
+            },
+            "label" : "Busy places",
+            "path" : "/busy",
+            "style" : {
+              "opacity" : 0.6
+            }
+          } ],
+          "selectAction" : "place.open"
+        } ],
+        "surfaceId" : "geoGeoMap-hexes-empty"
+      },
+      "version" : "1.0"
+    }, {
+      "updateDataModel" : {
+        "path" : "/",
+        "surfaceId" : "geoGeoMap-hexes-empty",
+        "value" : {
+          "busy" : [ ],
+          "hour" : "09"
+        }
+      },
+      "version" : "1.0"
+    } ],
+    "expectText" : [ "Busy areas", "Busy places", "No feature yet" ],
+    "name" : "GeoMap",
+    "state" : "hexes-empty",
+    "surfaceId" : "geoGeoMap-hexes-empty"
+  }, {
+    "catalogId" : "agentspaces-geo",
+    "envelopes" : [ {
+      "createSurface" : {
+        "catalogId" : "agentspaces-geo",
+        "surfaceId" : "geoGeoMap-hexes-loading"
+      },
+      "version" : "1.0"
+    }, {
+      "updateComponents" : {
+        "components" : [ {
+          "children" : [ "busyMap" ],
+          "component" : "Column",
+          "id" : "root"
+        }, {
+          "component" : "GeoMap",
+          "home" : {
+            "center" : [ -3.0, 53.4 ],
+            "zoom" : 12.0
+          },
+          "id" : "busyMap",
+          "layers" : [ {
+            "hexes" : {
+              "id" : "cell",
+              "label" : "name",
+              "size" : 600,
+              "value" : "busy"
+            },
+            "label" : "Busy areas",
+            "path" : "/busy",
+            "style" : {
+              "opacity" : 0.3
+            }
+          }, {
+            "filter" : {
+              "match" : "hour",
+              "path" : "/hour"
+            },
+            "hexes" : {
+              "id" : "cell",
+              "label" : "name",
+              "size" : 225,
+              "value" : "busy"
+            },
+            "label" : "Busy places",
+            "path" : "/busy",
+            "style" : {
+              "opacity" : 0.6
+            }
+          } ],
+          "selectAction" : "place.open"
+        } ],
+        "surfaceId" : "geoGeoMap-hexes-loading"
+      },
+      "version" : "1.0"
+    }, {
+      "updateDataModel" : {
+        "path" : "/",
+        "surfaceId" : "geoGeoMap-hexes-loading",
+        "value" : { }
+      },
+      "version" : "1.0"
+    } ],
+    "expectText" : [ "Busy areas", "Busy places", "Loading the features" ],
+    "name" : "GeoMap",
+    "state" : "hexes-loading",
+    "surfaceId" : "geoGeoMap-hexes-loading"
+  }, {
+    "catalogId" : "agentspaces-geo",
+    "envelopes" : [ {
+      "createSurface" : {
+        "catalogId" : "agentspaces-geo",
+        "surfaceId" : "geoGeoMap-hexes-error"
+      },
+      "version" : "1.0"
+    }, {
+      "updateComponents" : {
+        "components" : [ {
+          "children" : [ "busyMap" ],
+          "component" : "Column",
+          "id" : "root"
+        }, {
+          "component" : "GeoMap",
+          "home" : {
+            "center" : [ -3.0, 53.4 ],
+            "zoom" : 12.0
+          },
+          "id" : "busyMap",
+          "layers" : [ {
+            "hexes" : {
+              "id" : "cell",
+              "label" : "name",
+              "size" : 600,
+              "value" : "busy"
+            },
+            "label" : "Busy areas",
+            "path" : "/busy",
+            "style" : {
+              "opacity" : 0.3
+            }
+          }, {
+            "filter" : {
+              "match" : "hour",
+              "path" : "/hour"
+            },
+            "hexes" : {
+              "id" : "cell",
+              "label" : "name",
+              "size" : 225,
+              "value" : "busy"
+            },
+            "label" : "Busy places",
+            "path" : "/busy",
+            "style" : {
+              "opacity" : 0.6
+            }
+          } ],
+          "selectAction" : "place.open"
+        } ],
+        "surfaceId" : "geoGeoMap-hexes-error"
+      },
+      "version" : "1.0"
+    }, {
+      "updateDataModel" : {
+        "path" : "/",
+        "surfaceId" : "geoGeoMap-hexes-error",
+        "value" : {
+          "busy" : "not a list",
+          "hour" : "09"
+        }
+      },
+      "version" : "1.0"
+    } ],
+    "expectText" : [ "Unavailable", "/busy" ],
+    "name" : "GeoMap",
+    "state" : "hexes-error",
+    "surfaceId" : "geoGeoMap-hexes-error"
+  }, {
+    "catalogId" : "agentspaces-geo",
+    "envelopes" : [ {
+      "createSurface" : {
+        "catalogId" : "agentspaces-geo",
+        "surfaceId" : "geoFeatureCard"
+      },
+      "version" : "1.0"
+    }, {
+      "updateComponents" : {
+        "components" : [ {
+          "children" : [ "details", "harbour" ],
+          "component" : "Column",
+          "id" : "root"
+        }, {
+          "component" : "FeatureCard",
+          "id" : "details",
+          "map" : "harbour"
+        }, {
+          "component" : "GeoMap",
+          "home" : {
+            "center" : [ -3.0, 53.4 ],
+            "zoom" : 12.0
+          },
+          "id" : "harbour",
+          "layers" : [ {
+            "kind" : "area.berth",
+            "label" : "Berths",
+            "path" : "/berths"
+          }, {
+            "cluster" : {
+              "below" : 9
+            },
+            "kind" : "track.ship*",
+            "label" : "Ships",
+            "path" : "/ships",
+            "style" : {
+              "icon" : "ship"
+            }
+          } ]
+        } ],
+        "surfaceId" : "geoFeatureCard"
+      },
+      "version" : "1.0"
+    }, {
+      "updateDataModel" : {
+        "path" : "/",
+        "surfaceId" : "geoFeatureCard",
+        "value" : {
+          "_geo" : {
+            "harbour" : {
+              "selected" : "ship217"
+            }
+          },
+          "berths" : [ {
+            "_at" : "2026-11-12T09:14:03Z",
+            "_type" : "GeoFeature",
+            "at" : "2026-11-12T09:14:03Z",
+            "geometry" : {
+              "coordinates" : [ [ [ -3.01, 53.4 ], [ -3.0, 53.4 ], [ -3.0, 53.41 ], [ -3.01, 53.41 ], [ -3.01, 53.4 ] ] ],
+              "type" : "Polygon"
+            },
+            "id" : "berth4",
+            "kind" : "area.berth",
+            "label" : "Berth 4",
+            "properties" : { },
+            "schemaVersion" : 1,
+            "style" : {
+              "fill" : "#29261e",
+              "opacity" : 0.6,
+              "stroke" : "#9a8139"
+            },
+            "type" : "Feature"
+          } ],
+          "berthsTotal" : 1,
+          "ships" : [ {
+            "_at" : "2026-11-12T09:14:03Z",
+            "_type" : "GeoFeature",
+            "at" : "2026-11-12T09:14:03Z",
+            "geometry" : {
+              "coordinates" : [ -3.0123, 53.4087 ],
+              "type" : "Point"
+            },
+            "id" : "ship217",
+            "kind" : "track.ship.cargo",
+            "label" : "MV Northgate",
+            "properties" : {
+              "destination" : "Berth 4",
+              "mmsi" : "235012345",
+              "speed_kn" : 11.2
+            },
+            "schemaVersion" : 1,
+            "severity" : "info",
+            "style" : {
+              "heading" : 74
+            },
+            "type" : "Feature"
+          }, {
+            "_at" : "2026-11-12T09:14:03Z",
+            "_type" : "GeoFeature",
+            "at" : "2026-11-12T09:14:03Z",
+            "geometry" : {
+              "coordinates" : [ -3.05, 53.45 ],
+              "type" : "Point"
+            },
+            "id" : "ship340",
+            "kind" : "track.ship.tanker",
+            "label" : "Saint Brendan",
+            "properties" : {
+              "mmsi" : "235099876",
+              "speed_kn" : 0.4
+            },
+            "schemaVersion" : 1,
+            "severity" : "warning",
+            "style" : { },
+            "type" : "Feature"
+          } ],
+          "shipsTotal" : 2
+        }
+      },
+      "version" : "1.0"
+    } ],
+    "expectText" : [ "MV Northgate", "track.ship.cargo", "info", "235012345", "Berth 4" ],
+    "name" : "FeatureCard",
+    "state" : "full",
+    "surfaceId" : "geoFeatureCard"
+  }, {
+    "catalogId" : "agentspaces-geo",
+    "envelopes" : [ {
+      "createSurface" : {
+        "catalogId" : "agentspaces-geo",
+        "surfaceId" : "geoFeatureCard-empty"
+      },
+      "version" : "1.0"
+    }, {
+      "updateComponents" : {
+        "components" : [ {
+          "children" : [ "details", "harbour" ],
+          "component" : "Column",
+          "id" : "root"
+        }, {
+          "component" : "FeatureCard",
+          "id" : "details",
+          "map" : "harbour"
+        }, {
+          "component" : "GeoMap",
+          "home" : {
+            "center" : [ -3.0, 53.4 ],
+            "zoom" : 12.0
+          },
+          "id" : "harbour",
+          "layers" : [ {
+            "kind" : "area.berth",
+            "label" : "Berths",
+            "path" : "/berths"
+          }, {
+            "cluster" : {
+              "below" : 9
+            },
+            "kind" : "track.ship*",
+            "label" : "Ships",
+            "path" : "/ships",
+            "style" : {
+              "icon" : "ship"
+            }
+          } ]
+        } ],
+        "surfaceId" : "geoFeatureCard-empty"
+      },
+      "version" : "1.0"
+    }, {
+      "updateDataModel" : {
+        "path" : "/",
+        "surfaceId" : "geoFeatureCard-empty",
+        "value" : {
+          "berths" : [ {
+            "_at" : "2026-11-12T09:14:03Z",
+            "_type" : "GeoFeature",
+            "at" : "2026-11-12T09:14:03Z",
+            "geometry" : {
+              "coordinates" : [ [ [ -3.01, 53.4 ], [ -3.0, 53.4 ], [ -3.0, 53.41 ], [ -3.01, 53.41 ], [ -3.01, 53.4 ] ] ],
+              "type" : "Polygon"
+            },
+            "id" : "berth4",
+            "kind" : "area.berth",
+            "label" : "Berth 4",
+            "properties" : { },
+            "schemaVersion" : 1,
+            "style" : {
+              "fill" : "#29261e",
+              "opacity" : 0.6,
+              "stroke" : "#9a8139"
+            },
+            "type" : "Feature"
+          } ],
+          "berthsTotal" : 1,
+          "ships" : [ {
+            "_at" : "2026-11-12T09:14:03Z",
+            "_type" : "GeoFeature",
+            "at" : "2026-11-12T09:14:03Z",
+            "geometry" : {
+              "coordinates" : [ -3.0123, 53.4087 ],
+              "type" : "Point"
+            },
+            "id" : "ship217",
+            "kind" : "track.ship.cargo",
+            "label" : "MV Northgate",
+            "properties" : {
+              "destination" : "Berth 4",
+              "mmsi" : "235012345",
+              "speed_kn" : 11.2
+            },
+            "schemaVersion" : 1,
+            "severity" : "info",
+            "style" : {
+              "heading" : 74
+            },
+            "type" : "Feature"
+          }, {
+            "_at" : "2026-11-12T09:14:03Z",
+            "_type" : "GeoFeature",
+            "at" : "2026-11-12T09:14:03Z",
+            "geometry" : {
+              "coordinates" : [ -3.05, 53.45 ],
+              "type" : "Point"
+            },
+            "id" : "ship340",
+            "kind" : "track.ship.tanker",
+            "label" : "Saint Brendan",
+            "properties" : {
+              "mmsi" : "235099876",
+              "speed_kn" : 0.4
+            },
+            "schemaVersion" : 1,
+            "severity" : "warning",
+            "style" : { },
+            "type" : "Feature"
+          } ],
+          "shipsTotal" : 2
+        }
+      },
+      "version" : "1.0"
+    } ],
+    "expectText" : [ "Nothing selected", "Select a feature on the map" ],
+    "name" : "FeatureCard",
+    "state" : "empty",
+    "surfaceId" : "geoFeatureCard-empty"
+  }, {
+    "catalogId" : "agentspaces-geo",
+    "envelopes" : [ {
+      "createSurface" : {
+        "catalogId" : "agentspaces-geo",
+        "surfaceId" : "geoFeatureCard-loading"
+      },
+      "version" : "1.0"
+    }, {
+      "updateComponents" : {
+        "components" : [ {
+          "children" : [ "details", "harbour" ],
+          "component" : "Column",
+          "id" : "root"
+        }, {
+          "component" : "FeatureCard",
+          "id" : "details",
+          "map" : "harbour"
+        }, {
+          "component" : "GeoMap",
+          "home" : {
+            "center" : [ -3.0, 53.4 ],
+            "zoom" : 12.0
+          },
+          "id" : "harbour",
+          "layers" : [ {
+            "kind" : "area.berth",
+            "label" : "Berths",
+            "path" : "/berths"
+          }, {
+            "cluster" : {
+              "below" : 9
+            },
+            "kind" : "track.ship*",
+            "label" : "Ships",
+            "path" : "/ships",
+            "style" : {
+              "icon" : "ship"
+            }
+          } ]
+        } ],
+        "surfaceId" : "geoFeatureCard-loading"
+      },
+      "version" : "1.0"
+    }, {
+      "updateDataModel" : {
+        "path" : "/",
+        "surfaceId" : "geoFeatureCard-loading",
+        "value" : {
+          "_geo" : {
+            "harbour" : {
+              "selected" : "ship217"
+            }
+          }
+        }
+      },
+      "version" : "1.0"
+    } ],
+    "expectText" : [ "Loading the feature" ],
+    "name" : "FeatureCard",
+    "state" : "loading",
+    "surfaceId" : "geoFeatureCard-loading"
+  }, {
+    "catalogId" : "agentspaces-geo",
+    "envelopes" : [ {
+      "createSurface" : {
+        "catalogId" : "agentspaces-geo",
+        "surfaceId" : "geoFeatureCard-error"
+      },
+      "version" : "1.0"
+    }, {
+      "updateComponents" : {
+        "components" : [ {
+          "children" : [ "details", "harbour" ],
+          "component" : "Column",
+          "id" : "root"
+        }, {
+          "component" : "FeatureCard",
+          "id" : "details",
+          "map" : "harbour"
+        }, {
+          "component" : "GeoMap",
+          "home" : {
+            "center" : [ -3.0, 53.4 ],
+            "zoom" : 12.0
+          },
+          "id" : "harbour",
+          "layers" : [ {
+            "kind" : "area.berth",
+            "label" : "Berths",
+            "path" : "/berths"
+          }, {
+            "cluster" : {
+              "below" : 9
+            },
+            "kind" : "track.ship*",
+            "label" : "Ships",
+            "path" : "/ships",
+            "style" : {
+              "icon" : "ship"
+            }
+          } ]
+        } ],
+        "surfaceId" : "geoFeatureCard-error"
+      },
+      "version" : "1.0"
+    }, {
+      "updateDataModel" : {
+        "path" : "/",
+        "surfaceId" : "geoFeatureCard-error",
+        "value" : {
+          "_geo" : {
+            "harbour" : {
+              "selected" : "ship217"
+            }
+          },
+          "berths" : [ {
+            "_at" : "2026-11-12T09:14:03Z",
+            "_type" : "GeoFeature",
+            "at" : "2026-11-12T09:14:03Z",
+            "geometry" : {
+              "coordinates" : [ [ [ -3.01, 53.4 ], [ -3.0, 53.4 ], [ -3.0, 53.41 ], [ -3.01, 53.41 ], [ -3.01, 53.4 ] ] ],
+              "type" : "Polygon"
+            },
+            "id" : "berth4",
+            "kind" : "area.berth",
+            "label" : "Berth 4",
+            "properties" : { },
+            "schemaVersion" : 1,
+            "style" : {
+              "fill" : "#29261e",
+              "opacity" : 0.6,
+              "stroke" : "#9a8139"
+            },
+            "type" : "Feature"
+          } ],
+          "berthsTotal" : 1,
+          "ships" : "not a list"
+        }
+      },
+      "version" : "1.0"
+    } ],
+    "expectText" : [ "Unavailable", "/ships" ],
+    "name" : "FeatureCard",
+    "state" : "error",
+    "surfaceId" : "geoFeatureCard-error"
+  }, {
+    "catalogId" : "agentspaces-geo",
+    "envelopes" : [ {
+      "createSurface" : {
+        "catalogId" : "agentspaces-geo",
+        "surfaceId" : "geoFeatureSearch"
+      },
+      "version" : "1.0"
+    }, {
+      "updateComponents" : {
+        "components" : [ {
+          "children" : [ "find", "harbour" ],
+          "component" : "Column",
+          "id" : "root"
+        }, {
+          "component" : "FeatureSearch",
+          "fields" : [ "mmsi" ],
+          "id" : "find",
+          "map" : "harbour"
+        }, {
+          "component" : "GeoMap",
+          "home" : {
+            "center" : [ -3.0, 53.4 ],
+            "zoom" : 12.0
+          },
+          "id" : "harbour",
+          "layers" : [ {
+            "kind" : "area.berth",
+            "label" : "Berths",
+            "path" : "/berths"
+          }, {
+            "cluster" : {
+              "below" : 9
+            },
+            "kind" : "track.ship*",
+            "label" : "Ships",
+            "path" : "/ships",
+            "style" : {
+              "icon" : "ship"
+            }
+          } ]
+        } ],
+        "surfaceId" : "geoFeatureSearch"
+      },
+      "version" : "1.0"
+    }, {
+      "updateDataModel" : {
+        "path" : "/",
+        "surfaceId" : "geoFeatureSearch",
+        "value" : {
+          "berths" : [ {
+            "_at" : "2026-11-12T09:14:03Z",
+            "_type" : "GeoFeature",
+            "at" : "2026-11-12T09:14:03Z",
+            "geometry" : {
+              "coordinates" : [ [ [ -3.01, 53.4 ], [ -3.0, 53.4 ], [ -3.0, 53.41 ], [ -3.01, 53.41 ], [ -3.01, 53.4 ] ] ],
+              "type" : "Polygon"
+            },
+            "id" : "berth4",
+            "kind" : "area.berth",
+            "label" : "Berth 4",
+            "properties" : { },
+            "schemaVersion" : 1,
+            "style" : {
+              "fill" : "#29261e",
+              "opacity" : 0.6,
+              "stroke" : "#9a8139"
+            },
+            "type" : "Feature"
+          } ],
+          "berthsTotal" : 1,
+          "ships" : [ {
+            "_at" : "2026-11-12T09:14:03Z",
+            "_type" : "GeoFeature",
+            "at" : "2026-11-12T09:14:03Z",
+            "geometry" : {
+              "coordinates" : [ -3.0123, 53.4087 ],
+              "type" : "Point"
+            },
+            "id" : "ship217",
+            "kind" : "track.ship.cargo",
+            "label" : "MV Northgate",
+            "properties" : {
+              "destination" : "Berth 4",
+              "mmsi" : "235012345",
+              "speed_kn" : 11.2
+            },
+            "schemaVersion" : 1,
+            "severity" : "info",
+            "style" : {
+              "heading" : 74
+            },
+            "type" : "Feature"
+          }, {
+            "_at" : "2026-11-12T09:14:03Z",
+            "_type" : "GeoFeature",
+            "at" : "2026-11-12T09:14:03Z",
+            "geometry" : {
+              "coordinates" : [ -3.05, 53.45 ],
+              "type" : "Point"
+            },
+            "id" : "ship340",
+            "kind" : "track.ship.tanker",
+            "label" : "Saint Brendan",
+            "properties" : {
+              "mmsi" : "235099876",
+              "speed_kn" : 0.4
+            },
+            "schemaVersion" : 1,
+            "severity" : "warning",
+            "style" : { },
+            "type" : "Feature"
+          } ],
+          "shipsTotal" : 2
+        }
+      },
+      "version" : "1.0"
+    } ],
+    "expectText" : [ "Search the map" ],
+    "name" : "FeatureSearch",
+    "state" : "full",
+    "surfaceId" : "geoFeatureSearch"
+  }, {
+    "catalogId" : "agentspaces-geo",
+    "envelopes" : [ {
+      "createSurface" : {
+        "catalogId" : "agentspaces-geo",
+        "surfaceId" : "geoFeatureSearch-empty"
+      },
+      "version" : "1.0"
+    }, {
+      "updateComponents" : {
+        "components" : [ {
+          "children" : [ "find", "harbour" ],
+          "component" : "Column",
+          "id" : "root"
+        }, {
+          "component" : "FeatureSearch",
+          "fields" : [ "mmsi" ],
+          "id" : "find",
+          "map" : "harbour"
+        }, {
+          "component" : "GeoMap",
+          "home" : {
+            "center" : [ -3.0, 53.4 ],
+            "zoom" : 12.0
+          },
+          "id" : "harbour",
+          "layers" : [ {
+            "kind" : "area.berth",
+            "label" : "Berths",
+            "path" : "/berths"
+          }, {
+            "cluster" : {
+              "below" : 9
+            },
+            "kind" : "track.ship*",
+            "label" : "Ships",
+            "path" : "/ships",
+            "style" : {
+              "icon" : "ship"
+            }
+          } ]
+        } ],
+        "surfaceId" : "geoFeatureSearch-empty"
+      },
+      "version" : "1.0"
+    }, {
+      "updateDataModel" : {
+        "path" : "/",
+        "surfaceId" : "geoFeatureSearch-empty",
+        "value" : {
+          "berths" : [ ],
+          "berthsTotal" : 0,
+          "ships" : [ ],
+          "shipsTotal" : 0
+        }
+      },
+      "version" : "1.0"
+    } ],
+    "expectText" : [ "Search the map", "No feature yet" ],
+    "name" : "FeatureSearch",
+    "state" : "empty",
+    "surfaceId" : "geoFeatureSearch-empty"
+  }, {
+    "catalogId" : "agentspaces-geo",
+    "envelopes" : [ {
+      "createSurface" : {
+        "catalogId" : "agentspaces-geo",
+        "surfaceId" : "geoFeatureSearch-loading"
+      },
+      "version" : "1.0"
+    }, {
+      "updateComponents" : {
+        "components" : [ {
+          "children" : [ "find", "harbour" ],
+          "component" : "Column",
+          "id" : "root"
+        }, {
+          "component" : "FeatureSearch",
+          "fields" : [ "mmsi" ],
+          "id" : "find",
+          "map" : "harbour"
+        }, {
+          "component" : "GeoMap",
+          "home" : {
+            "center" : [ -3.0, 53.4 ],
+            "zoom" : 12.0
+          },
+          "id" : "harbour",
+          "layers" : [ {
+            "kind" : "area.berth",
+            "label" : "Berths",
+            "path" : "/berths"
+          }, {
+            "cluster" : {
+              "below" : 9
+            },
+            "kind" : "track.ship*",
+            "label" : "Ships",
+            "path" : "/ships",
+            "style" : {
+              "icon" : "ship"
+            }
+          } ]
+        } ],
+        "surfaceId" : "geoFeatureSearch-loading"
+      },
+      "version" : "1.0"
+    }, {
+      "updateDataModel" : {
+        "path" : "/",
+        "surfaceId" : "geoFeatureSearch-loading",
+        "value" : { }
+      },
+      "version" : "1.0"
+    } ],
+    "expectText" : [ "Search the map", "Loading the features" ],
+    "name" : "FeatureSearch",
+    "state" : "loading",
+    "surfaceId" : "geoFeatureSearch-loading"
+  }, {
+    "catalogId" : "agentspaces-geo",
+    "envelopes" : [ {
+      "createSurface" : {
+        "catalogId" : "agentspaces-geo",
+        "surfaceId" : "geoFeatureSearch-error"
+      },
+      "version" : "1.0"
+    }, {
+      "updateComponents" : {
+        "components" : [ {
+          "children" : [ "find", "harbour" ],
+          "component" : "Column",
+          "id" : "root"
+        }, {
+          "component" : "FeatureSearch",
+          "fields" : [ "mmsi" ],
+          "id" : "find",
+          "map" : "harbour"
+        }, {
+          "component" : "GeoMap",
+          "home" : {
+            "center" : [ -3.0, 53.4 ],
+            "zoom" : 12.0
+          },
+          "id" : "harbour",
+          "layers" : [ {
+            "kind" : "area.berth",
+            "label" : "Berths",
+            "path" : "/berths"
+          }, {
+            "cluster" : {
+              "below" : 9
+            },
+            "kind" : "track.ship*",
+            "label" : "Ships",
+            "path" : "/ships",
+            "style" : {
+              "icon" : "ship"
+            }
+          } ]
+        } ],
+        "surfaceId" : "geoFeatureSearch-error"
+      },
+      "version" : "1.0"
+    }, {
+      "updateDataModel" : {
+        "path" : "/",
+        "surfaceId" : "geoFeatureSearch-error",
+        "value" : {
+          "berths" : [ {
+            "_at" : "2026-11-12T09:14:03Z",
+            "_type" : "GeoFeature",
+            "at" : "2026-11-12T09:14:03Z",
+            "geometry" : {
+              "coordinates" : [ [ [ -3.01, 53.4 ], [ -3.0, 53.4 ], [ -3.0, 53.41 ], [ -3.01, 53.41 ], [ -3.01, 53.4 ] ] ],
+              "type" : "Polygon"
+            },
+            "id" : "berth4",
+            "kind" : "area.berth",
+            "label" : "Berth 4",
+            "properties" : { },
+            "schemaVersion" : 1,
+            "style" : {
+              "fill" : "#29261e",
+              "opacity" : 0.6,
+              "stroke" : "#9a8139"
+            },
+            "type" : "Feature"
+          } ],
+          "berthsTotal" : 1,
+          "ships" : "not a list"
+        }
+      },
+      "version" : "1.0"
+    } ],
+    "expectText" : [ "Search the map", "Unavailable", "/ships" ],
+    "name" : "FeatureSearch",
+    "state" : "error",
+    "surfaceId" : "geoFeatureSearch-error"
+  }, {
+    "catalogId" : "agentspaces-geo",
+    "envelopes" : [ {
+      "createSurface" : {
+        "catalogId" : "agentspaces-geo",
+        "surfaceId" : "geoWatchbox"
+      },
+      "version" : "1.0"
+    }, {
+      "updateComponents" : {
+        "components" : [ {
+          "children" : [ "alerts", "harbour" ],
+          "component" : "Column",
+          "id" : "root"
+        }, {
+          "actions" : [ {
+            "label" : "Acknowledge",
+            "name" : "acknowledge"
+          } ],
+          "component" : "Watchbox",
+          "fields" : [ "note" ],
+          "id" : "alerts",
+          "kind" : "incident*",
+          "label" : "incidents",
+          "map" : "harbour",
+          "path" : "/incidents"
+        }, {
+          "component" : "GeoMap",
+          "home" : {
+            "center" : [ -3.0, 53.4 ],
+            "zoom" : 12.0
+          },
+          "id" : "harbour",
+          "layers" : [ {
+            "kind" : "area.berth",
+            "label" : "Berths",
+            "path" : "/berths"
+          }, {
+            "cluster" : {
+              "below" : 9
+            },
+            "kind" : "track.ship*",
+            "label" : "Ships",
+            "path" : "/ships",
+            "style" : {
+              "icon" : "ship"
+            }
+          } ]
+        } ],
+        "surfaceId" : "geoWatchbox"
+      },
+      "version" : "1.0"
+    }, {
+      "updateDataModel" : {
+        "path" : "/",
+        "surfaceId" : "geoWatchbox",
+        "value" : {
+          "berths" : [ {
+            "_at" : "2026-11-12T09:14:03Z",
+            "_type" : "GeoFeature",
+            "at" : "2026-11-12T09:14:03Z",
+            "geometry" : {
+              "coordinates" : [ [ [ -3.01, 53.4 ], [ -3.0, 53.4 ], [ -3.0, 53.41 ], [ -3.01, 53.41 ], [ -3.01, 53.4 ] ] ],
+              "type" : "Polygon"
+            },
+            "id" : "berth4",
+            "kind" : "area.berth",
+            "label" : "Berth 4",
+            "properties" : { },
+            "schemaVersion" : 1,
+            "style" : {
+              "fill" : "#29261e",
+              "opacity" : 0.6,
+              "stroke" : "#9a8139"
+            },
+            "type" : "Feature"
+          } ],
+          "berthsTotal" : 1,
+          "incidents" : [ {
+            "_at" : "2026-11-12T09:14:03Z",
+            "_type" : "GeoFeature",
+            "at" : "2026-11-12T09:14:03Z",
+            "geometry" : {
+              "coordinates" : [ -3.02, 53.41 ],
+              "type" : "Point"
+            },
+            "id" : "inc7",
+            "kind" : "incident.collision",
+            "label" : "Near miss off Seacombe",
+            "properties" : {
+              "note" : "two ferries, 40 m"
+            },
+            "schemaVersion" : 1,
+            "severity" : "serious",
+            "style" : { },
+            "type" : "Feature"
+          }, {
+            "_at" : "2026-11-12T09:04:03Z",
+            "_type" : "GeoFeature",
+            "at" : "2026-11-12T09:04:03Z",
+            "geometry" : {
+              "coordinates" : [ -3.04, 53.44 ],
+              "type" : "Point"
+            },
+            "id" : "inc8",
+            "kind" : "incident.pollution",
+            "label" : "Oil sheen",
+            "properties" : {
+              "note" : "light, drifting north"
+            },
+            "schemaVersion" : 1,
+            "severity" : "warning",
+            "style" : { },
+            "type" : "Feature"
+          } ],
+          "ships" : [ {
+            "_at" : "2026-11-12T09:14:03Z",
+            "_type" : "GeoFeature",
+            "at" : "2026-11-12T09:14:03Z",
+            "geometry" : {
+              "coordinates" : [ -3.0123, 53.4087 ],
+              "type" : "Point"
+            },
+            "id" : "ship217",
+            "kind" : "track.ship.cargo",
+            "label" : "MV Northgate",
+            "properties" : {
+              "destination" : "Berth 4",
+              "mmsi" : "235012345",
+              "speed_kn" : 11.2
+            },
+            "schemaVersion" : 1,
+            "severity" : "info",
+            "style" : {
+              "heading" : 74
+            },
+            "type" : "Feature"
+          }, {
+            "_at" : "2026-11-12T09:14:03Z",
+            "_type" : "GeoFeature",
+            "at" : "2026-11-12T09:14:03Z",
+            "geometry" : {
+              "coordinates" : [ -3.05, 53.45 ],
+              "type" : "Point"
+            },
+            "id" : "ship340",
+            "kind" : "track.ship.tanker",
+            "label" : "Saint Brendan",
+            "properties" : {
+              "mmsi" : "235099876",
+              "speed_kn" : 0.4
+            },
+            "schemaVersion" : 1,
+            "severity" : "warning",
+            "style" : { },
+            "type" : "Feature"
+          } ],
+          "shipsTotal" : 2
+        }
+      },
+      "version" : "1.0"
+    } ],
+    "expectText" : [ "Near miss off Seacombe", "serious", "two ferries, 40 m", "Oil sheen", "warning", "Acknowledge" ],
+    "name" : "Watchbox",
+    "state" : "full",
+    "surfaceId" : "geoWatchbox"
+  }, {
+    "catalogId" : "agentspaces-geo",
+    "envelopes" : [ {
+      "createSurface" : {
+        "catalogId" : "agentspaces-geo",
+        "surfaceId" : "geoWatchbox-empty"
+      },
+      "version" : "1.0"
+    }, {
+      "updateComponents" : {
+        "components" : [ {
+          "children" : [ "alerts", "harbour" ],
+          "component" : "Column",
+          "id" : "root"
+        }, {
+          "actions" : [ {
+            "label" : "Acknowledge",
+            "name" : "acknowledge"
+          } ],
+          "component" : "Watchbox",
+          "fields" : [ "note" ],
+          "id" : "alerts",
+          "kind" : "incident*",
+          "label" : "incidents",
+          "map" : "harbour",
+          "path" : "/incidents"
+        }, {
+          "component" : "GeoMap",
+          "home" : {
+            "center" : [ -3.0, 53.4 ],
+            "zoom" : 12.0
+          },
+          "id" : "harbour",
+          "layers" : [ {
+            "kind" : "area.berth",
+            "label" : "Berths",
+            "path" : "/berths"
+          }, {
+            "cluster" : {
+              "below" : 9
+            },
+            "kind" : "track.ship*",
+            "label" : "Ships",
+            "path" : "/ships",
+            "style" : {
+              "icon" : "ship"
+            }
+          } ]
+        } ],
+        "surfaceId" : "geoWatchbox-empty"
+      },
+      "version" : "1.0"
+    }, {
+      "updateDataModel" : {
+        "path" : "/",
+        "surfaceId" : "geoWatchbox-empty",
+        "value" : {
+          "berths" : [ {
+            "_at" : "2026-11-12T09:14:03Z",
+            "_type" : "GeoFeature",
+            "at" : "2026-11-12T09:14:03Z",
+            "geometry" : {
+              "coordinates" : [ [ [ -3.01, 53.4 ], [ -3.0, 53.4 ], [ -3.0, 53.41 ], [ -3.01, 53.41 ], [ -3.01, 53.4 ] ] ],
+              "type" : "Polygon"
+            },
+            "id" : "berth4",
+            "kind" : "area.berth",
+            "label" : "Berth 4",
+            "properties" : { },
+            "schemaVersion" : 1,
+            "style" : {
+              "fill" : "#29261e",
+              "opacity" : 0.6,
+              "stroke" : "#9a8139"
+            },
+            "type" : "Feature"
+          } ],
+          "berthsTotal" : 1,
+          "incidents" : [ ],
+          "ships" : [ {
+            "_at" : "2026-11-12T09:14:03Z",
+            "_type" : "GeoFeature",
+            "at" : "2026-11-12T09:14:03Z",
+            "geometry" : {
+              "coordinates" : [ -3.0123, 53.4087 ],
+              "type" : "Point"
+            },
+            "id" : "ship217",
+            "kind" : "track.ship.cargo",
+            "label" : "MV Northgate",
+            "properties" : {
+              "destination" : "Berth 4",
+              "mmsi" : "235012345",
+              "speed_kn" : 11.2
+            },
+            "schemaVersion" : 1,
+            "severity" : "info",
+            "style" : {
+              "heading" : 74
+            },
+            "type" : "Feature"
+          }, {
+            "_at" : "2026-11-12T09:14:03Z",
+            "_type" : "GeoFeature",
+            "at" : "2026-11-12T09:14:03Z",
+            "geometry" : {
+              "coordinates" : [ -3.05, 53.45 ],
+              "type" : "Point"
+            },
+            "id" : "ship340",
+            "kind" : "track.ship.tanker",
+            "label" : "Saint Brendan",
+            "properties" : {
+              "mmsi" : "235099876",
+              "speed_kn" : 0.4
+            },
+            "schemaVersion" : 1,
+            "severity" : "warning",
+            "style" : { },
+            "type" : "Feature"
+          } ],
+          "shipsTotal" : 2
+        }
+      },
+      "version" : "1.0"
+    } ],
+    "expectText" : [ "All quiet", "Waiting for incidents" ],
+    "name" : "Watchbox",
+    "state" : "empty",
+    "surfaceId" : "geoWatchbox-empty"
+  }, {
+    "catalogId" : "agentspaces-geo",
+    "envelopes" : [ {
+      "createSurface" : {
+        "catalogId" : "agentspaces-geo",
+        "surfaceId" : "geoWatchbox-loading"
+      },
+      "version" : "1.0"
+    }, {
+      "updateComponents" : {
+        "components" : [ {
+          "children" : [ "alerts", "harbour" ],
+          "component" : "Column",
+          "id" : "root"
+        }, {
+          "actions" : [ {
+            "label" : "Acknowledge",
+            "name" : "acknowledge"
+          } ],
+          "component" : "Watchbox",
+          "fields" : [ "note" ],
+          "id" : "alerts",
+          "kind" : "incident*",
+          "label" : "incidents",
+          "map" : "harbour",
+          "path" : "/incidents"
+        }, {
+          "component" : "GeoMap",
+          "home" : {
+            "center" : [ -3.0, 53.4 ],
+            "zoom" : 12.0
+          },
+          "id" : "harbour",
+          "layers" : [ {
+            "kind" : "area.berth",
+            "label" : "Berths",
+            "path" : "/berths"
+          }, {
+            "cluster" : {
+              "below" : 9
+            },
+            "kind" : "track.ship*",
+            "label" : "Ships",
+            "path" : "/ships",
+            "style" : {
+              "icon" : "ship"
+            }
+          } ]
+        } ],
+        "surfaceId" : "geoWatchbox-loading"
+      },
+      "version" : "1.0"
+    }, {
+      "updateDataModel" : {
+        "path" : "/",
+        "surfaceId" : "geoWatchbox-loading",
+        "value" : { }
+      },
+      "version" : "1.0"
+    } ],
+    "expectText" : [ "Loading incidents" ],
+    "name" : "Watchbox",
+    "state" : "loading",
+    "surfaceId" : "geoWatchbox-loading"
+  }, {
+    "catalogId" : "agentspaces-geo",
+    "envelopes" : [ {
+      "createSurface" : {
+        "catalogId" : "agentspaces-geo",
+        "surfaceId" : "geoWatchbox-error"
+      },
+      "version" : "1.0"
+    }, {
+      "updateComponents" : {
+        "components" : [ {
+          "children" : [ "alerts", "harbour" ],
+          "component" : "Column",
+          "id" : "root"
+        }, {
+          "actions" : [ {
+            "label" : "Acknowledge",
+            "name" : "acknowledge"
+          } ],
+          "component" : "Watchbox",
+          "fields" : [ "note" ],
+          "id" : "alerts",
+          "kind" : "incident*",
+          "label" : "incidents",
+          "map" : "harbour",
+          "path" : "/incidents"
+        }, {
+          "component" : "GeoMap",
+          "home" : {
+            "center" : [ -3.0, 53.4 ],
+            "zoom" : 12.0
+          },
+          "id" : "harbour",
+          "layers" : [ {
+            "kind" : "area.berth",
+            "label" : "Berths",
+            "path" : "/berths"
+          }, {
+            "cluster" : {
+              "below" : 9
+            },
+            "kind" : "track.ship*",
+            "label" : "Ships",
+            "path" : "/ships",
+            "style" : {
+              "icon" : "ship"
+            }
+          } ]
+        } ],
+        "surfaceId" : "geoWatchbox-error"
+      },
+      "version" : "1.0"
+    }, {
+      "updateDataModel" : {
+        "path" : "/",
+        "surfaceId" : "geoWatchbox-error",
+        "value" : {
+          "berths" : [ {
+            "_at" : "2026-11-12T09:14:03Z",
+            "_type" : "GeoFeature",
+            "at" : "2026-11-12T09:14:03Z",
+            "geometry" : {
+              "coordinates" : [ [ [ -3.01, 53.4 ], [ -3.0, 53.4 ], [ -3.0, 53.41 ], [ -3.01, 53.41 ], [ -3.01, 53.4 ] ] ],
+              "type" : "Polygon"
+            },
+            "id" : "berth4",
+            "kind" : "area.berth",
+            "label" : "Berth 4",
+            "properties" : { },
+            "schemaVersion" : 1,
+            "style" : {
+              "fill" : "#29261e",
+              "opacity" : 0.6,
+              "stroke" : "#9a8139"
+            },
+            "type" : "Feature"
+          } ],
+          "berthsTotal" : 1,
+          "incidents" : "not a list",
+          "ships" : [ {
+            "_at" : "2026-11-12T09:14:03Z",
+            "_type" : "GeoFeature",
+            "at" : "2026-11-12T09:14:03Z",
+            "geometry" : {
+              "coordinates" : [ -3.0123, 53.4087 ],
+              "type" : "Point"
+            },
+            "id" : "ship217",
+            "kind" : "track.ship.cargo",
+            "label" : "MV Northgate",
+            "properties" : {
+              "destination" : "Berth 4",
+              "mmsi" : "235012345",
+              "speed_kn" : 11.2
+            },
+            "schemaVersion" : 1,
+            "severity" : "info",
+            "style" : {
+              "heading" : 74
+            },
+            "type" : "Feature"
+          }, {
+            "_at" : "2026-11-12T09:14:03Z",
+            "_type" : "GeoFeature",
+            "at" : "2026-11-12T09:14:03Z",
+            "geometry" : {
+              "coordinates" : [ -3.05, 53.45 ],
+              "type" : "Point"
+            },
+            "id" : "ship340",
+            "kind" : "track.ship.tanker",
+            "label" : "Saint Brendan",
+            "properties" : {
+              "mmsi" : "235099876",
+              "speed_kn" : 0.4
+            },
+            "schemaVersion" : 1,
+            "severity" : "warning",
+            "style" : { },
+            "type" : "Feature"
+          } ],
+          "shipsTotal" : 2
+        }
+      },
+      "version" : "1.0"
+    } ],
+    "expectText" : [ "Unavailable", "/incidents" ],
+    "name" : "Watchbox",
+    "state" : "error",
+    "surfaceId" : "geoWatchbox-error"
+  }, {
+    "catalogId" : "agentspaces-geo",
+    "envelopes" : [ {
+      "createSurface" : {
+        "catalogId" : "agentspaces-geo",
+        "surfaceId" : "geoWatchbox-pick"
+      },
+      "version" : "1.0"
+    }, {
+      "updateComponents" : {
+        "components" : [ {
+          "children" : [ "alerts", "harbour" ],
+          "component" : "Column",
+          "id" : "root"
+        }, {
+          "actions" : [ {
+            "label" : "Show its ships",
+            "name" : "show-ships",
+            "pick" : {
+              "from" : "ships"
+            }
+          } ],
+          "component" : "Watchbox",
+          "id" : "alerts",
+          "kind" : "incident*",
+          "label" : "incidents",
+          "map" : "harbour",
+          "path" : "/incidents"
+        }, {
+          "component" : "GeoMap",
+          "id" : "harbour",
+          "layers" : [ {
+            "cluster" : {
+              "below" : 9
+            },
+            "kind" : "track.ship*",
+            "label" : "Ships",
+            "path" : "/ships",
+            "pick" : {
+              "by" : "mmsi",
+              "fit" : true,
+              "show" : "all"
+            },
+            "style" : {
+              "icon" : "ship"
+            }
+          } ]
+        } ],
+        "surfaceId" : "geoWatchbox-pick"
+      },
+      "version" : "1.0"
+    }, {
+      "updateDataModel" : {
+        "path" : "/",
+        "surfaceId" : "geoWatchbox-pick",
+        "value" : {
+          "berths" : [ {
+            "_at" : "2026-11-12T09:14:03Z",
+            "_type" : "GeoFeature",
+            "at" : "2026-11-12T09:14:03Z",
+            "geometry" : {
+              "coordinates" : [ [ [ -3.01, 53.4 ], [ -3.0, 53.4 ], [ -3.0, 53.41 ], [ -3.01, 53.41 ], [ -3.01, 53.4 ] ] ],
+              "type" : "Polygon"
+            },
+            "id" : "berth4",
+            "kind" : "area.berth",
+            "label" : "Berth 4",
+            "properties" : { },
+            "schemaVersion" : 1,
+            "style" : {
+              "fill" : "#29261e",
+              "opacity" : 0.6,
+              "stroke" : "#9a8139"
+            },
+            "type" : "Feature"
+          } ],
+          "berthsTotal" : 1,
+          "incidents" : [ {
+            "_at" : "2026-11-12T09:14:03Z",
+            "_type" : "GeoFeature",
+            "at" : "2026-11-12T09:14:03Z",
+            "geometry" : {
+              "coordinates" : [ -3.02, 53.41 ],
+              "type" : "Point"
+            },
+            "id" : "inc7",
+            "kind" : "incident.collision",
+            "label" : "Near miss off Seacombe",
+            "properties" : {
+              "ships" : [ "235012345", "235099876" ]
+            },
+            "schemaVersion" : 1,
+            "severity" : "serious",
+            "style" : { },
+            "type" : "Feature"
+          } ],
+          "ships" : [ {
+            "_at" : "2026-11-12T09:14:03Z",
+            "_type" : "GeoFeature",
+            "at" : "2026-11-12T09:14:03Z",
+            "geometry" : {
+              "coordinates" : [ -3.0123, 53.4087 ],
+              "type" : "Point"
+            },
+            "id" : "ship217",
+            "kind" : "track.ship.cargo",
+            "label" : "MV Northgate",
+            "properties" : {
+              "destination" : "Berth 4",
+              "mmsi" : "235012345",
+              "speed_kn" : 11.2
+            },
+            "schemaVersion" : 1,
+            "severity" : "info",
+            "style" : {
+              "heading" : 74
+            },
+            "type" : "Feature"
+          }, {
+            "_at" : "2026-11-12T09:14:03Z",
+            "_type" : "GeoFeature",
+            "at" : "2026-11-12T09:14:03Z",
+            "geometry" : {
+              "coordinates" : [ -3.05, 53.45 ],
+              "type" : "Point"
+            },
+            "id" : "ship340",
+            "kind" : "track.ship.tanker",
+            "label" : "Saint Brendan",
+            "properties" : {
+              "mmsi" : "235099876",
+              "speed_kn" : 0.4
+            },
+            "schemaVersion" : 1,
+            "severity" : "warning",
+            "style" : { },
+            "type" : "Feature"
+          } ],
+          "shipsTotal" : 2
+        }
+      },
+      "version" : "1.0"
+    } ],
+    "expectText" : [ "Near miss off Seacombe", "Show its ships" ],
+    "name" : "Watchbox",
+    "state" : "pick",
+    "surfaceId" : "geoWatchbox-pick"
+  }, {
+    "catalogId" : "agentspaces-geo",
+    "envelopes" : [ {
+      "createSurface" : {
+        "catalogId" : "agentspaces-geo",
+        "surfaceId" : "geoWatchbox-sorted"
+      },
+      "version" : "1.0"
+    }, {
+      "updateComponents" : {
+        "components" : [ {
+          "children" : [ "places", "harbour" ],
+          "component" : "Column",
+          "id" : "root"
+        }, {
+          "component" : "Watchbox",
+          "fields" : [ "score" ],
+          "id" : "places",
+          "kind" : "place*",
+          "label" : "places",
+          "map" : "harbour",
+          "path" : "/scores",
+          "sort" : "-score"
+        }, {
+          "component" : "GeoMap",
+          "home" : {
+            "center" : [ -3.0, 53.4 ],
+            "zoom" : 12.0
+          },
+          "id" : "harbour",
+          "layers" : [ {
+            "kind" : "area.berth",
+            "label" : "Berths",
+            "path" : "/berths"
+          }, {
+            "cluster" : {
+              "below" : 9
+            },
+            "kind" : "track.ship*",
+            "label" : "Ships",
+            "path" : "/ships",
+            "style" : {
+              "icon" : "ship"
+            }
+          } ]
+        } ],
+        "surfaceId" : "geoWatchbox-sorted"
+      },
+      "version" : "1.0"
+    }, {
+      "updateDataModel" : {
+        "path" : "/",
+        "surfaceId" : "geoWatchbox-sorted",
+        "value" : {
+          "berths" : [ {
+            "_at" : "2026-11-12T09:14:03Z",
+            "_type" : "GeoFeature",
+            "at" : "2026-11-12T09:14:03Z",
+            "geometry" : {
+              "coordinates" : [ [ [ -3.01, 53.4 ], [ -3.0, 53.4 ], [ -3.0, 53.41 ], [ -3.01, 53.41 ], [ -3.01, 53.4 ] ] ],
+              "type" : "Polygon"
+            },
+            "id" : "berth4",
+            "kind" : "area.berth",
+            "label" : "Berth 4",
+            "properties" : { },
+            "schemaVersion" : 1,
+            "style" : {
+              "fill" : "#29261e",
+              "opacity" : 0.6,
+              "stroke" : "#9a8139"
+            },
+            "type" : "Feature"
+          } ],
+          "berthsTotal" : 1,
+          "scores" : [ {
+            "_at" : "2026-11-12T09:14:03Z",
+            "_type" : "GeoFeature",
+            "at" : "2026-11-12T09:14:03Z",
+            "geometry" : {
+              "coordinates" : [ -3.0, 53.4 ],
+              "type" : "Point"
+            },
+            "id" : "pl1",
+            "kind" : "place.quay",
+            "label" : "Princes Quay",
+            "properties" : {
+              "score" : 3
+            },
+            "schemaVersion" : 1,
+            "style" : { },
+            "type" : "Feature"
+          }, {
+            "_at" : "2026-11-12T09:13:03Z",
+            "_type" : "GeoFeature",
+            "at" : "2026-11-12T09:13:03Z",
+            "geometry" : {
+              "coordinates" : [ -3.01, 53.41 ],
+              "type" : "Point"
+            },
+            "id" : "pl2",
+            "kind" : "place.quay",
+            "label" : "Canning Dock",
+            "properties" : {
+              "score" : 9
+            },
+            "schemaVersion" : 1,
+            "style" : { },
+            "type" : "Feature"
+          }, {
+            "_at" : "2026-11-12T09:12:03Z",
+            "_type" : "GeoFeature",
+            "at" : "2026-11-12T09:12:03Z",
+            "geometry" : {
+              "coordinates" : [ -3.02, 53.42 ],
+              "type" : "Point"
+            },
+            "id" : "pl3",
+            "kind" : "place.quay",
+            "label" : "Salthouse Dock",
+            "properties" : {
+              "score" : 5
+            },
+            "schemaVersion" : 1,
+            "style" : { },
+            "type" : "Feature"
+          } ],
+          "ships" : [ {
+            "_at" : "2026-11-12T09:14:03Z",
+            "_type" : "GeoFeature",
+            "at" : "2026-11-12T09:14:03Z",
+            "geometry" : {
+              "coordinates" : [ -3.0123, 53.4087 ],
+              "type" : "Point"
+            },
+            "id" : "ship217",
+            "kind" : "track.ship.cargo",
+            "label" : "MV Northgate",
+            "properties" : {
+              "destination" : "Berth 4",
+              "mmsi" : "235012345",
+              "speed_kn" : 11.2
+            },
+            "schemaVersion" : 1,
+            "severity" : "info",
+            "style" : {
+              "heading" : 74
+            },
+            "type" : "Feature"
+          }, {
+            "_at" : "2026-11-12T09:14:03Z",
+            "_type" : "GeoFeature",
+            "at" : "2026-11-12T09:14:03Z",
+            "geometry" : {
+              "coordinates" : [ -3.05, 53.45 ],
+              "type" : "Point"
+            },
+            "id" : "ship340",
+            "kind" : "track.ship.tanker",
+            "label" : "Saint Brendan",
+            "properties" : {
+              "mmsi" : "235099876",
+              "speed_kn" : 0.4
+            },
+            "schemaVersion" : 1,
+            "severity" : "warning",
+            "style" : { },
+            "type" : "Feature"
+          } ],
+          "shipsTotal" : 2
+        }
+      },
+      "version" : "1.0"
+    } ],
+    "expectText" : [ "Canning Dock", "Salthouse Dock", "Princes Quay", "score 9" ],
+    "name" : "Watchbox",
+    "state" : "sorted",
+    "surfaceId" : "geoWatchbox-sorted"
+  }, {
+    "catalogId" : "agentspaces-geo",
+    "envelopes" : [ {
+      "createSurface" : {
+        "catalogId" : "agentspaces-geo",
+        "surfaceId" : "geoWatchbox-sorted-empty"
+      },
+      "version" : "1.0"
+    }, {
+      "updateComponents" : {
+        "components" : [ {
+          "children" : [ "places", "harbour" ],
+          "component" : "Column",
+          "id" : "root"
+        }, {
+          "component" : "Watchbox",
+          "fields" : [ "score" ],
+          "id" : "places",
+          "kind" : "place*",
+          "label" : "places",
+          "map" : "harbour",
+          "path" : "/scores",
+          "sort" : "-score"
+        }, {
+          "component" : "GeoMap",
+          "home" : {
+            "center" : [ -3.0, 53.4 ],
+            "zoom" : 12.0
+          },
+          "id" : "harbour",
+          "layers" : [ {
+            "kind" : "area.berth",
+            "label" : "Berths",
+            "path" : "/berths"
+          }, {
+            "cluster" : {
+              "below" : 9
+            },
+            "kind" : "track.ship*",
+            "label" : "Ships",
+            "path" : "/ships",
+            "style" : {
+              "icon" : "ship"
+            }
+          } ]
+        } ],
+        "surfaceId" : "geoWatchbox-sorted-empty"
+      },
+      "version" : "1.0"
+    }, {
+      "updateDataModel" : {
+        "path" : "/",
+        "surfaceId" : "geoWatchbox-sorted-empty",
+        "value" : {
+          "berths" : [ {
+            "_at" : "2026-11-12T09:14:03Z",
+            "_type" : "GeoFeature",
+            "at" : "2026-11-12T09:14:03Z",
+            "geometry" : {
+              "coordinates" : [ [ [ -3.01, 53.4 ], [ -3.0, 53.4 ], [ -3.0, 53.41 ], [ -3.01, 53.41 ], [ -3.01, 53.4 ] ] ],
+              "type" : "Polygon"
+            },
+            "id" : "berth4",
+            "kind" : "area.berth",
+            "label" : "Berth 4",
+            "properties" : { },
+            "schemaVersion" : 1,
+            "style" : {
+              "fill" : "#29261e",
+              "opacity" : 0.6,
+              "stroke" : "#9a8139"
+            },
+            "type" : "Feature"
+          } ],
+          "berthsTotal" : 1,
+          "scores" : [ ],
+          "ships" : [ {
+            "_at" : "2026-11-12T09:14:03Z",
+            "_type" : "GeoFeature",
+            "at" : "2026-11-12T09:14:03Z",
+            "geometry" : {
+              "coordinates" : [ -3.0123, 53.4087 ],
+              "type" : "Point"
+            },
+            "id" : "ship217",
+            "kind" : "track.ship.cargo",
+            "label" : "MV Northgate",
+            "properties" : {
+              "destination" : "Berth 4",
+              "mmsi" : "235012345",
+              "speed_kn" : 11.2
+            },
+            "schemaVersion" : 1,
+            "severity" : "info",
+            "style" : {
+              "heading" : 74
+            },
+            "type" : "Feature"
+          }, {
+            "_at" : "2026-11-12T09:14:03Z",
+            "_type" : "GeoFeature",
+            "at" : "2026-11-12T09:14:03Z",
+            "geometry" : {
+              "coordinates" : [ -3.05, 53.45 ],
+              "type" : "Point"
+            },
+            "id" : "ship340",
+            "kind" : "track.ship.tanker",
+            "label" : "Saint Brendan",
+            "properties" : {
+              "mmsi" : "235099876",
+              "speed_kn" : 0.4
+            },
+            "schemaVersion" : 1,
+            "severity" : "warning",
+            "style" : { },
+            "type" : "Feature"
+          } ],
+          "shipsTotal" : 2
+        }
+      },
+      "version" : "1.0"
+    } ],
+    "expectText" : [ "All quiet", "Waiting for places" ],
+    "name" : "Watchbox",
+    "state" : "sorted-empty",
+    "surfaceId" : "geoWatchbox-sorted-empty"
+  }, {
+    "catalogId" : "agentspaces-geo",
+    "envelopes" : [ {
+      "createSurface" : {
+        "catalogId" : "agentspaces-geo",
+        "surfaceId" : "geoWatchbox-sorted-loading"
+      },
+      "version" : "1.0"
+    }, {
+      "updateComponents" : {
+        "components" : [ {
+          "children" : [ "places", "harbour" ],
+          "component" : "Column",
+          "id" : "root"
+        }, {
+          "component" : "Watchbox",
+          "fields" : [ "score" ],
+          "id" : "places",
+          "kind" : "place*",
+          "label" : "places",
+          "map" : "harbour",
+          "path" : "/scores",
+          "sort" : "-score"
+        }, {
+          "component" : "GeoMap",
+          "home" : {
+            "center" : [ -3.0, 53.4 ],
+            "zoom" : 12.0
+          },
+          "id" : "harbour",
+          "layers" : [ {
+            "kind" : "area.berth",
+            "label" : "Berths",
+            "path" : "/berths"
+          }, {
+            "cluster" : {
+              "below" : 9
+            },
+            "kind" : "track.ship*",
+            "label" : "Ships",
+            "path" : "/ships",
+            "style" : {
+              "icon" : "ship"
+            }
+          } ]
+        } ],
+        "surfaceId" : "geoWatchbox-sorted-loading"
+      },
+      "version" : "1.0"
+    }, {
+      "updateDataModel" : {
+        "path" : "/",
+        "surfaceId" : "geoWatchbox-sorted-loading",
+        "value" : { }
+      },
+      "version" : "1.0"
+    } ],
+    "expectText" : [ "Loading places" ],
+    "name" : "Watchbox",
+    "state" : "sorted-loading",
+    "surfaceId" : "geoWatchbox-sorted-loading"
+  }, {
+    "catalogId" : "agentspaces-geo",
+    "envelopes" : [ {
+      "createSurface" : {
+        "catalogId" : "agentspaces-geo",
+        "surfaceId" : "geoWatchbox-sorted-error"
+      },
+      "version" : "1.0"
+    }, {
+      "updateComponents" : {
+        "components" : [ {
+          "children" : [ "places", "harbour" ],
+          "component" : "Column",
+          "id" : "root"
+        }, {
+          "component" : "Watchbox",
+          "fields" : [ "score" ],
+          "id" : "places",
+          "kind" : "place*",
+          "label" : "places",
+          "map" : "harbour",
+          "path" : "/scores",
+          "sort" : "-score"
+        }, {
+          "component" : "GeoMap",
+          "home" : {
+            "center" : [ -3.0, 53.4 ],
+            "zoom" : 12.0
+          },
+          "id" : "harbour",
+          "layers" : [ {
+            "kind" : "area.berth",
+            "label" : "Berths",
+            "path" : "/berths"
+          }, {
+            "cluster" : {
+              "below" : 9
+            },
+            "kind" : "track.ship*",
+            "label" : "Ships",
+            "path" : "/ships",
+            "style" : {
+              "icon" : "ship"
+            }
+          } ]
+        } ],
+        "surfaceId" : "geoWatchbox-sorted-error"
+      },
+      "version" : "1.0"
+    }, {
+      "updateDataModel" : {
+        "path" : "/",
+        "surfaceId" : "geoWatchbox-sorted-error",
+        "value" : {
+          "berths" : [ {
+            "_at" : "2026-11-12T09:14:03Z",
+            "_type" : "GeoFeature",
+            "at" : "2026-11-12T09:14:03Z",
+            "geometry" : {
+              "coordinates" : [ [ [ -3.01, 53.4 ], [ -3.0, 53.4 ], [ -3.0, 53.41 ], [ -3.01, 53.41 ], [ -3.01, 53.4 ] ] ],
+              "type" : "Polygon"
+            },
+            "id" : "berth4",
+            "kind" : "area.berth",
+            "label" : "Berth 4",
+            "properties" : { },
+            "schemaVersion" : 1,
+            "style" : {
+              "fill" : "#29261e",
+              "opacity" : 0.6,
+              "stroke" : "#9a8139"
+            },
+            "type" : "Feature"
+          } ],
+          "berthsTotal" : 1,
+          "scores" : "not a list",
+          "ships" : [ {
+            "_at" : "2026-11-12T09:14:03Z",
+            "_type" : "GeoFeature",
+            "at" : "2026-11-12T09:14:03Z",
+            "geometry" : {
+              "coordinates" : [ -3.0123, 53.4087 ],
+              "type" : "Point"
+            },
+            "id" : "ship217",
+            "kind" : "track.ship.cargo",
+            "label" : "MV Northgate",
+            "properties" : {
+              "destination" : "Berth 4",
+              "mmsi" : "235012345",
+              "speed_kn" : 11.2
+            },
+            "schemaVersion" : 1,
+            "severity" : "info",
+            "style" : {
+              "heading" : 74
+            },
+            "type" : "Feature"
+          }, {
+            "_at" : "2026-11-12T09:14:03Z",
+            "_type" : "GeoFeature",
+            "at" : "2026-11-12T09:14:03Z",
+            "geometry" : {
+              "coordinates" : [ -3.05, 53.45 ],
+              "type" : "Point"
+            },
+            "id" : "ship340",
+            "kind" : "track.ship.tanker",
+            "label" : "Saint Brendan",
+            "properties" : {
+              "mmsi" : "235099876",
+              "speed_kn" : 0.4
+            },
+            "schemaVersion" : 1,
+            "severity" : "warning",
+            "style" : { },
+            "type" : "Feature"
+          } ],
+          "shipsTotal" : 2
+        }
+      },
+      "version" : "1.0"
+    } ],
+    "expectText" : [ "Unavailable", "/scores" ],
+    "name" : "Watchbox",
+    "state" : "sorted-error",
+    "surfaceId" : "geoWatchbox-sorted-error"
+  }, {
+    "catalogId" : "agentspaces-geo",
+    "envelopes" : [ {
+      "createSurface" : {
+        "catalogId" : "agentspaces-geo",
+        "surfaceId" : "geoLayerMenu"
+      },
+      "version" : "1.0"
+    }, {
+      "updateComponents" : {
+        "components" : [ {
+          "children" : [ "layers", "harbour" ],
+          "component" : "Column",
+          "id" : "root"
+        }, {
+          "component" : "LayerMenu",
+          "id" : "layers",
+          "map" : "harbour"
+        }, {
+          "component" : "GeoMap",
+          "home" : {
+            "center" : [ -3.0, 53.4 ],
+            "zoom" : 12.0
+          },
+          "id" : "harbour",
+          "layers" : [ {
+            "kind" : "area.berth",
+            "label" : "Berths",
+            "path" : "/berths"
+          }, {
+            "cluster" : {
+              "below" : 9
+            },
+            "kind" : "track.ship*",
+            "label" : "Ships",
+            "path" : "/ships",
+            "style" : {
+              "icon" : "ship"
+            }
+          } ]
+        } ],
+        "surfaceId" : "geoLayerMenu"
+      },
+      "version" : "1.0"
+    }, {
+      "updateDataModel" : {
+        "path" : "/",
+        "surfaceId" : "geoLayerMenu",
+        "value" : {
+          "berths" : [ {
+            "_at" : "2026-11-12T09:14:03Z",
+            "_type" : "GeoFeature",
+            "at" : "2026-11-12T09:14:03Z",
+            "geometry" : {
+              "coordinates" : [ [ [ -3.01, 53.4 ], [ -3.0, 53.4 ], [ -3.0, 53.41 ], [ -3.01, 53.41 ], [ -3.01, 53.4 ] ] ],
+              "type" : "Polygon"
+            },
+            "id" : "berth4",
+            "kind" : "area.berth",
+            "label" : "Berth 4",
+            "properties" : { },
+            "schemaVersion" : 1,
+            "style" : {
+              "fill" : "#29261e",
+              "opacity" : 0.6,
+              "stroke" : "#9a8139"
+            },
+            "type" : "Feature"
+          } ],
+          "berthsTotal" : 1,
+          "ships" : [ {
+            "_at" : "2026-11-12T09:14:03Z",
+            "_type" : "GeoFeature",
+            "at" : "2026-11-12T09:14:03Z",
+            "geometry" : {
+              "coordinates" : [ -3.0123, 53.4087 ],
+              "type" : "Point"
+            },
+            "id" : "ship217",
+            "kind" : "track.ship.cargo",
+            "label" : "MV Northgate",
+            "properties" : {
+              "destination" : "Berth 4",
+              "mmsi" : "235012345",
+              "speed_kn" : 11.2
+            },
+            "schemaVersion" : 1,
+            "severity" : "info",
+            "style" : {
+              "heading" : 74
+            },
+            "type" : "Feature"
+          }, {
+            "_at" : "2026-11-12T09:14:03Z",
+            "_type" : "GeoFeature",
+            "at" : "2026-11-12T09:14:03Z",
+            "geometry" : {
+              "coordinates" : [ -3.05, 53.45 ],
+              "type" : "Point"
+            },
+            "id" : "ship340",
+            "kind" : "track.ship.tanker",
+            "label" : "Saint Brendan",
+            "properties" : {
+              "mmsi" : "235099876",
+              "speed_kn" : 0.4
+            },
+            "schemaVersion" : 1,
+            "severity" : "warning",
+            "style" : { },
+            "type" : "Feature"
+          } ],
+          "shipsTotal" : 2
+        }
+      },
+      "version" : "1.0"
+    } ],
+    "expectText" : [ "Layers", "Ships", "Berths" ],
+    "name" : "LayerMenu",
+    "state" : "full",
+    "surfaceId" : "geoLayerMenu"
+  }, {
+    "catalogId" : "agentspaces-geo",
+    "envelopes" : [ {
+      "createSurface" : {
+        "catalogId" : "agentspaces-geo",
+        "surfaceId" : "geoLayerMenu-empty"
+      },
+      "version" : "1.0"
+    }, {
+      "updateComponents" : {
+        "components" : [ {
+          "children" : [ "layers", "harbour" ],
+          "component" : "Column",
+          "id" : "root"
+        }, {
+          "component" : "LayerMenu",
+          "id" : "layers",
+          "map" : "harbour"
+        }, {
+          "component" : "GeoMap",
+          "home" : {
+            "center" : [ -3.0, 53.4 ],
+            "zoom" : 12.0
+          },
+          "id" : "harbour",
+          "layers" : [ {
+            "kind" : "area.berth",
+            "label" : "Berths",
+            "path" : "/berths"
+          }, {
+            "cluster" : {
+              "below" : 9
+            },
+            "kind" : "track.ship*",
+            "label" : "Ships",
+            "path" : "/ships",
+            "style" : {
+              "icon" : "ship"
+            }
+          } ]
+        } ],
+        "surfaceId" : "geoLayerMenu-empty"
+      },
+      "version" : "1.0"
+    }, {
+      "updateDataModel" : {
+        "path" : "/",
+        "surfaceId" : "geoLayerMenu-empty",
+        "value" : {
+          "berths" : [ ],
+          "berthsTotal" : 0,
+          "ships" : [ ],
+          "shipsTotal" : 0
+        }
+      },
+      "version" : "1.0"
+    } ],
+    "expectText" : [ "Layers", "Ships", "Berths", "No feature yet" ],
+    "name" : "LayerMenu",
+    "state" : "empty",
+    "surfaceId" : "geoLayerMenu-empty"
+  }, {
+    "catalogId" : "agentspaces-geo",
+    "envelopes" : [ {
+      "createSurface" : {
+        "catalogId" : "agentspaces-geo",
+        "surfaceId" : "geoLayerMenu-loading"
+      },
+      "version" : "1.0"
+    }, {
+      "updateComponents" : {
+        "components" : [ {
+          "children" : [ "layers", "harbour" ],
+          "component" : "Column",
+          "id" : "root"
+        }, {
+          "component" : "LayerMenu",
+          "id" : "layers",
+          "map" : "harbour"
+        }, {
+          "component" : "GeoMap",
+          "home" : {
+            "center" : [ -3.0, 53.4 ],
+            "zoom" : 12.0
+          },
+          "id" : "harbour",
+          "layers" : [ {
+            "kind" : "area.berth",
+            "label" : "Berths",
+            "path" : "/berths"
+          }, {
+            "cluster" : {
+              "below" : 9
+            },
+            "kind" : "track.ship*",
+            "label" : "Ships",
+            "path" : "/ships",
+            "style" : {
+              "icon" : "ship"
+            }
+          } ]
+        } ],
+        "surfaceId" : "geoLayerMenu-loading"
+      },
+      "version" : "1.0"
+    }, {
+      "updateDataModel" : {
+        "path" : "/",
+        "surfaceId" : "geoLayerMenu-loading",
+        "value" : { }
+      },
+      "version" : "1.0"
+    } ],
+    "expectText" : [ "Layers", "Loading" ],
+    "name" : "LayerMenu",
+    "state" : "loading",
+    "surfaceId" : "geoLayerMenu-loading"
+  }, {
+    "catalogId" : "agentspaces-geo",
+    "envelopes" : [ {
+      "createSurface" : {
+        "catalogId" : "agentspaces-geo",
+        "surfaceId" : "geoLayerMenu-error"
+      },
+      "version" : "1.0"
+    }, {
+      "updateComponents" : {
+        "components" : [ {
+          "children" : [ "layers", "harbour" ],
+          "component" : "Column",
+          "id" : "root"
+        }, {
+          "component" : "LayerMenu",
+          "id" : "layers",
+          "map" : "harbour"
+        }, {
+          "component" : "GeoMap",
+          "home" : {
+            "center" : [ -3.0, 53.4 ],
+            "zoom" : 12.0
+          },
+          "id" : "harbour",
+          "layers" : [ {
+            "kind" : "area.berth",
+            "label" : "Berths",
+            "path" : "/berths"
+          }, {
+            "cluster" : {
+              "below" : 9
+            },
+            "kind" : "track.ship*",
+            "label" : "Ships",
+            "path" : "/ships",
+            "style" : {
+              "icon" : "ship"
+            }
+          } ]
+        } ],
+        "surfaceId" : "geoLayerMenu-error"
+      },
+      "version" : "1.0"
+    }, {
+      "updateDataModel" : {
+        "path" : "/",
+        "surfaceId" : "geoLayerMenu-error",
+        "value" : {
+          "berths" : [ {
+            "_at" : "2026-11-12T09:14:03Z",
+            "_type" : "GeoFeature",
+            "at" : "2026-11-12T09:14:03Z",
+            "geometry" : {
+              "coordinates" : [ [ [ -3.01, 53.4 ], [ -3.0, 53.4 ], [ -3.0, 53.41 ], [ -3.01, 53.41 ], [ -3.01, 53.4 ] ] ],
+              "type" : "Polygon"
+            },
+            "id" : "berth4",
+            "kind" : "area.berth",
+            "label" : "Berth 4",
+            "properties" : { },
+            "schemaVersion" : 1,
+            "style" : {
+              "fill" : "#29261e",
+              "opacity" : 0.6,
+              "stroke" : "#9a8139"
+            },
+            "type" : "Feature"
+          } ],
+          "berthsTotal" : 1,
+          "ships" : "not a list"
+        }
+      },
+      "version" : "1.0"
+    } ],
+    "expectText" : [ "Layers", "Unavailable", "/ships" ],
+    "name" : "LayerMenu",
+    "state" : "error",
+    "surfaceId" : "geoLayerMenu-error"
+  } ]
+}
