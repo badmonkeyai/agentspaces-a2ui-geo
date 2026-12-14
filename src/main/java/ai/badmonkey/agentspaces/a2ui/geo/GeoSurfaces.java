@@ -90,6 +90,12 @@ public final class GeoSurfaces {
         if (built.containsKey("draw")) {
             checkDraw(built.get("draw"));
         }
+        if (built.containsKey("selectHexOnly") && !(built.get("selectHexOnly") instanceof Boolean)) {
+            throw new IllegalArgumentException("a GeoMap's selectHexOnly is true or false: " + built.get("selectHexOnly"));
+        }
+        if (built.containsKey("selectOpen")) {
+            checkOpenTarget(built.get("selectOpen"), "a GeoMap's selectOpen");
+        }
         if (built.containsKey("legendToggle")) {
             checkLegendToggle(built.get("legendToggle"));
             if (Boolean.FALSE.equals(built.get("legend"))) {
@@ -465,6 +471,9 @@ public final class GeoSurfaces {
                 if (a instanceof Map<?, ?> action && action.containsKey("pick")) {
                     checkPickAction(action.get("pick"));
                 }
+                if (a instanceof Map<?, ?> action && action.containsKey("open")) {
+                    checkOpenTarget(action.get("open"), "a Watchbox action's open");
+                }
             }
         }
         if (options != null && options.containsKey("sort") && !(options.get("sort") instanceof String sort && !sort.isBlank() && !"-".equals(sort))) {
@@ -529,6 +538,18 @@ public final class GeoSurfaces {
         checkPickAction(pick);
         a.put("pick", pick);
         return Map.copyOf(a);
+    }
+
+    private static void checkOpenTarget(Object value, String where) {
+        if (!(value instanceof Map<?, ?> o) || !List.of("page", "tab").containsAll(o.keySet())) {
+            throw new IllegalArgumentException(where + " is {page, tab?}: " + value);
+        }
+        if (!(o.get("page") instanceof String p) || p.isBlank()) {
+            throw new IllegalArgumentException(where + ".page is a non-blank page id: " + value);
+        }
+        if (o.containsKey("tab") && (!(o.get("tab") instanceof String t) || t.isBlank())) {
+            throw new IllegalArgumentException(where + ".tab is a non-blank tab title: " + value);
+        }
     }
 
     private static void checkPickAction(Object value) {

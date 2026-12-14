@@ -318,6 +318,31 @@
           "type": "string",
           "description": "dispatched with the feature's id and kind when a person selects it"
         },
+        "selectHexOnly": {
+          "type": "boolean",
+          "default": false,
+          "description": "when true, selectAction and selectOpen fire only when the selected feature is a hex layer cell"
+        },
+        "selectOpen": {
+          "type": "object",
+          "description": "optional GeoLayout window (and optional tab title) to open and raise when selectAction fires",
+          "properties": {
+            "page": {
+              "type": "string",
+              "minLength": 1,
+              "description": "the page id of the GeoLayout window to open and raise"
+            },
+            "tab": {
+              "type": "string",
+              "minLength": 1,
+              "description": "optional tab title to activate inside that window"
+            }
+          },
+          "required": [
+            "page"
+          ],
+          "additionalProperties": false
+        },
         "draw": {
           "type": "object",
           "description": "a control that lets a person draw an area on the map and name it, for the agent to keep. Circle: press at the centre and drag, or click a second point, to set the radius, shown in m or km while drawing. Polygon: click each corner; a double-click, Enter, or a click on the first corner closes it; Backspace removes the last corner; Escape cancels at any point. With the map focused, \"draw at the map's centre\" makes a circle at the current centre with a radius field, the way in by keyboard. Then an inline name field (required, 1 to 80 characters, plain text) with Save and Cancel. Save dispatches the action with {shape: circle or polygon, name, geometry: a GeoJSON Polygon whose ring is closed, center: [longitude, latitude] and radiusMeters for a circle}; a circle travels as a 64-vertex polygon; coordinates are rounded to 6 decimals. Everything drawn, the name too, renders as text, never as markup. While drawing, the shape shows as an overlay; after Save the overlay clears, and the feature the agent publishes is what stays.",
@@ -576,6 +601,26 @@
                 },
                 "required": [
                   "from"
+                ],
+                "additionalProperties": false
+              },
+              "open": {
+                "type": "object",
+                "description": "optional GeoLayout window (and optional tab title) to open and raise when the action runs",
+                "properties": {
+                  "page": {
+                    "type": "string",
+                    "minLength": 1,
+                    "description": "the page id of the GeoLayout window to open and raise"
+                  },
+                  "tab": {
+                    "type": "string",
+                    "minLength": 1,
+                    "description": "optional tab title to activate inside that window"
+                  }
+                },
+                "required": [
+                  "page"
                 ],
                 "additionalProperties": false
               }

@@ -2,7 +2,7 @@
 
 What changed in the geospatial records and their builders, newest first.
 
-## Unreleased: 0.7.0
+## Unreleased: 0.8.0
 
 The first release of agentspaces-a2ui-geo, open source beside agentspaces-a2ui.
 
