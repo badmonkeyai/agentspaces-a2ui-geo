@@ -142,6 +142,24 @@ class GeoCatalogTest {
                 .hasMessageContaining("draws no legend");
     }
 
+    /** The owner, 2026-12-17: a GeoMap's related toggle on its details card, in the catalog and checked. */
+    @Test
+    void aGeoMapsRelatedToggleIsDeclaredAndChecked() {
+        JsonNode related = GeoCatalog.catalog().path("components").path("GeoMap").path("properties").path("related");
+        assertThat(related.path("additionalProperties").asBoolean(true)).isFalse();
+        List<String> keys = new ArrayList<>();
+        related.path("properties").fieldNames().forEachRemaining(keys::add);
+        assertThat(keys).containsExactly("kind", "label", "near");
+        assertThat(related.at("/required/0").asText()).isEqualTo("kind");
+        Map<String, Object> layer = GeoSurfaces.layer("/ships", null, "Ships", null, null);
+        assertThat(GeoSurfaces.geoMap("m", List.of(layer), Map.of("related", Map.of("kind", "alert*", "label", "alerts", "near", 150))))
+                .containsEntry("related", Map.of("kind", "alert*", "label", "alerts", "near", 150));
+        assertThatThrownBy(() -> GeoSurfaces.geoMap("m", List.of(layer), Map.of("related", Map.of("label", "alerts")))).hasMessageContaining("related");
+        assertThatThrownBy(() -> GeoSurfaces.geoMap("m", List.of(layer), Map.of("related", Map.of("kind", "a*b")))).hasMessageContaining("related");
+        assertThatThrownBy(() -> GeoSurfaces.geoMap("m", List.of(layer), Map.of("related", Map.of("kind", "alert*", "near", 9000)))).hasMessageContaining("related");
+        assertThatThrownBy(() -> GeoSurfaces.geoMap("m", List.of(layer), Map.of("related", Map.of("kind", "alert*", "open", true)))).hasMessageContaining("related");
+    }
+
     /** GEO-F-21: a GeoMap's draw control, in the catalog and in its builder, as the draw contract says. */
     @Test
     void aGeoMapsDrawControlIsDeclaredAndChecked() {
@@ -251,7 +269,7 @@ class GeoCatalogTest {
         JsonNode pick = catalog.at("/components/GeoMap/properties/layers/items/properties/pick");
         List<String> keys = new ArrayList<>();
         pick.path("properties").fieldNames().forEachRemaining(keys::add);
-        assertThat(keys).containsExactly("by", "show", "fit");
+        assertThat(keys).containsExactly("by", "show", "fit", "once");
         assertThat(pick.path("required")).extracting(JsonNode::asText).containsExactly("by", "show");
         assertThat(pick.at("/properties/show/enum")).extracting(JsonNode::asText).containsExactlyElementsOf(GeoSurfaces.PICK_SHOWS);
         assertThat(pick.path("additionalProperties").asBoolean(true)).isFalse();
@@ -372,7 +390,20 @@ class GeoCatalogTest {
         Map<String, Object> carded = Map.of("id", "hex", "value", "score", "card", List.of(Map.of("key", "observedWeeks", "title", "Weeks met")));
         assertThat(GeoSurfaces.geoMap("m", List.of(Map.of("path", "/h", "hexes", carded)), Map.of())).containsKey("layers");
         assertThatThrownBy(() -> GeoSurfaces.geoMap("m", List.of(Map.of("path", "/h", "hexes", Map.of("id", "hex", "value", "score", "card", List.of(Map.of("key", "d"))))), Map.of()))
-                .hasMessageContaining("{key, title}");
+                .hasMessageContaining("{key, title, help?}");
+        // the owner, 2026-12-17: a column may say what its title means; blank help is refused
+        Map<String, Object> helped = Map.of("id", "hex", "value", "score", "card", List.of(Map.of("key", "score", "title", "Score", "help", "How busy this hour is, 0 to 1.")));
+        assertThat(GeoSurfaces.geoMap("m", List.of(Map.of("path", "/h", "hexes", helped)), Map.of())).containsKey("layers");
+        assertThatThrownBy(() -> GeoSurfaces.geoMap("m", List.of(Map.of("path", "/h", "hexes", Map.of("id", "hex", "value", "score", "card",
+                List.of(Map.of("key", "score", "title", "Score", "help", " "))))), Map.of())).hasMessageContaining("help?");
+        // a pick layer that draws a different thing about a key whatever another layer draws for it (the owner, 2026-12-17)
+        assertThat(GeoSurfaces.geoMap("m", List.of(Map.of("path", "/links", "pick", Map.of("by", "device", "show", "picked", "once", false))), Map.of())).containsKey("layers");
+        assertThatThrownBy(() -> GeoSurfaces.geoMap("m", List.of(Map.of("path", "/links", "pick", Map.of("by", "device", "show", "picked", "once", "no"))), Map.of()))
+                .hasMessageContaining("pick.once");
+        // a Watchbox action's done words (Send to the partner: Message sent!), words or refused
+        assertThat(GeoSurfaces.watchbox("w", "/alerts", "alert*", Map.of("actions", List.of(Map.of("name", "send", "label", "Send", "done", "Message sent!"))))).isNotNull();
+        assertThatThrownBy(() -> GeoSurfaces.watchbox("w", "/alerts", "alert*", Map.of("actions", List.of(Map.of("name", "send", "label", "Send", "done", 3)))))
+                .hasMessageContaining("Message sent!");
         assertThat(GeoSurfaces.geoMap("m", List.of(alerts, extent), Map.of())).containsKey("layers");
         assertThatThrownBy(() -> GeoSurfaces.labelled(Map.of("path", "/f"), null, List.of())).hasMessageContaining("filter, hideWhileOpen");
         assertThatThrownBy(() -> GeoSurfaces.labelled(Map.of("path", "/f"), Map.of("path", "x", "match", "s"), null)).hasMessageContaining("data model path");

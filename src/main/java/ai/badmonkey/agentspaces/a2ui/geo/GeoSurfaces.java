@@ -50,7 +50,7 @@ public final class GeoSurfaces {
 
     /**
      * A map of feature layers (a layer's {@code pick} is checked as {@link #pick(String, String, boolean)} checks it); options are the catalog's other properties (kinds, home, basemap, selectAction, draw, legend,
-     * legendToggle, table, transition). A {@code draw} option is checked as {@link #draw(String, List, String, Integer)} checks it,
+     * legendToggle, related, table, transition). A {@code draw} option is checked as {@link #draw(String, List, String, Integer)} checks it,
      * and a {@code legendToggle} as {@link #legendToggle(String, boolean)} checks it; a map with {@code legend: false} takes none.
      */
     public static Map<String, Object> geoMap(String id, List<Map<String, Object>> layers, Map<String, Object> options) {
@@ -95,6 +95,9 @@ public final class GeoSurfaces {
         }
         if (built.containsKey("selectOpen")) {
             checkOpenTarget(built.get("selectOpen"), "a GeoMap's selectOpen");
+        }
+        if (built.containsKey("related")) {
+            checkRelated(built.get("related"));
         }
         if (built.containsKey("legendToggle")) {
             checkLegendToggle(built.get("legendToggle"));
@@ -248,10 +251,13 @@ public final class GeoSurfaces {
             throw new IllegalArgumentException("a GeoMap layer's hexes is {id, value, size?, label?, card?}: " + value);
         }
         if (h.containsKey("card")) {
-            // the card's columns, each {key, title} (kismet-life-patterns §10.13: a hex card read "D 3" and "ObservedWeeks 4")
+            // the card's columns, each {key, title, help?} (kismet-life-patterns §10.13: a hex card read "D 3" and "ObservedWeeks 4";
+            // the owner, 2026-12-17: help says what a title means, on hover and focus)
             if (!(h.get("card") instanceof List<?> card) || card.isEmpty() || card.size() > 16 || card.stream().anyMatch(c -> !(c instanceof Map<?, ?> m)
-                    || !Set.of("key", "title").equals(m.keySet()) || !(m.get("key") instanceof String k) || k.isBlank() || !(m.get("title") instanceof String t) || t.isBlank())) {
-                throw new IllegalArgumentException("a GeoMap layer's hexes.card lists 1 to 16 columns, each {key, title}: " + h.get("card"));
+                    || !m.keySet().containsAll(Set.of("key", "title")) || !Set.of("key", "title", "help").containsAll(m.keySet())
+                    || !(m.get("key") instanceof String k) || k.isBlank() || !(m.get("title") instanceof String t) || t.isBlank()
+                    || (m.containsKey("help") && !(m.get("help") instanceof String hp && !hp.isBlank())))) {
+                throw new IllegalArgumentException("a GeoMap layer's hexes.card lists 1 to 16 columns, each {key, title, help?}: " + h.get("card"));
             }
         }
         for (String k : List.of("id", "value")) {
@@ -296,7 +302,7 @@ public final class GeoSurfaces {
             throw new IllegalArgumentException("a GeoMap layer's pick is an object with by and show: " + value);
         }
         for (Object k : p.keySet()) {
-            if (!List.of("by", "show", "fit").contains(k)) {
+            if (!List.of("by", "show", "fit", "once").contains(k)) {
                 throw new IllegalArgumentException("a GeoMap layer's pick has no property " + k);
             }
         }
@@ -305,6 +311,9 @@ public final class GeoSurfaces {
         }
         if (!(p.get("show") instanceof String show) || !PICK_SHOWS.contains(show)) {
             throw new IllegalArgumentException("a GeoMap layer's pick.show is picked or all: " + p.get("show"));
+        }
+        if (p.containsKey("once") && !(p.get("once") instanceof Boolean)) {
+            throw new IllegalArgumentException("a GeoMap layer's pick.once is true or false: " + p.get("once"));
         }
         if (p.containsKey("fit") && !(p.get("fit") instanceof Boolean)) {
             throw new IllegalArgumentException("a GeoMap layer's pick.fit is true or false: " + p.get("fit"));
@@ -392,6 +401,27 @@ public final class GeoSurfaces {
         return Map.copyOf(t);
     }
 
+    /** A map's related toggle (the owner, 2026-12-17): the kind its card lists, the toggle's words, and the meters of a place. */
+    private static void checkRelated(Object value) {
+        if (!(value instanceof Map<?, ?> r)) {
+            throw new IllegalArgumentException("a GeoMap's related is an object with a kind: " + value);
+        }
+        for (Object k : r.keySet()) {
+            if (!List.of("kind", "label", "near").contains(k)) {
+                throw new IllegalArgumentException("a GeoMap's related has no property " + k);
+            }
+        }
+        if (!(r.get("kind") instanceof String kind) || kind.isBlank() || kind.indexOf('*') >= 0 && kind.indexOf('*') != kind.length() - 1) {
+            throw new IllegalArgumentException("a GeoMap's related.kind is a kind or a prefix ending in *: " + r.get("kind"));
+        }
+        if (r.containsKey("label") && (!(r.get("label") instanceof String l) || l.isBlank() || l.length() > 24 || l.chars().anyMatch(Character::isISOControl))) {
+            throw new IllegalArgumentException("a GeoMap's related.label is a few words on one line: " + r.get("label"));
+        }
+        if (r.containsKey("near") && !(r.get("near") instanceof Number n && n.doubleValue() == Math.rint(n.doubleValue()) && n.intValue() >= 0 && n.intValue() <= 5000)) {
+            throw new IllegalArgumentException("a GeoMap's related.near is whole meters from 0 to 5000: " + r.get("near"));
+        }
+    }
+
     private static void checkLegendToggle(Object value) {
         if (!(value instanceof Map<?, ?> t)) {
             throw new IllegalArgumentException("a GeoMap's legendToggle is an object with a label and hidden: " + value);
@@ -473,6 +503,9 @@ public final class GeoSurfaces {
                 }
                 if (a instanceof Map<?, ?> action && action.containsKey("open")) {
                     checkOpenTarget(action.get("open"), "a Watchbox action's open");
+                }
+                if (a instanceof Map<?, ?> action && action.containsKey("done") && !(action.get("done") instanceof String words && !words.isBlank())) {
+                    throw new IllegalArgumentException("a Watchbox action's done is the words shown once its answer came, such as Message sent!: " + action.get("done"));
                 }
             }
         }

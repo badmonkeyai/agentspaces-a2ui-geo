@@ -124,6 +124,11 @@
                     "type": "boolean",
                     "default": false,
                     "description": "a change of the pick set fits the view over this layer's picked features (with every other layer's whose fit is true)"
+                  },
+                  "once": {
+                    "type": "boolean",
+                    "default": true,
+                    "description": "true: a feature whose key and shape another pick layer already draws is drawn once (a device's route in two layers); false: this layer's picked features draw whatever another layer draws for the key (a different thing about it, such as who travels with it)"
                   }
                 },
                 "required": [
@@ -171,6 +176,11 @@
                           "type": "string",
                           "minLength": 1,
                           "description": "the words the card shows it under"
+                        },
+                        "help": {
+                          "type": "string",
+                          "minLength": 1,
+                          "description": "what the column means, shown when the person points at or focuses its title"
                         }
                       },
                       "required": [
@@ -419,6 +429,33 @@
           },
           "additionalProperties": false
         },
+        "related": {
+          "type": "object",
+          "description": "a toggle on the details card (the map's own window, or a FeatureCard naming this map) that shows and hides the features of a kind related to the one shown, such as its alerts: those sharing its pick key (the same layer property, or the key as a whole word in one of their texts), those inside its area or within near meters of it, and those linked to or from it; the serious first, then the newest; a click on one selects it and centers the map on it",
+          "properties": {
+            "kind": {
+              "type": "string",
+              "minLength": 1,
+              "description": "the kind of the related features: a kind, or a prefix ending in *"
+            },
+            "label": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 24,
+              "default": "alerts",
+              "description": "what they are called, in the toggle's words: Show related <label>"
+            },
+            "near": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 5000,
+              "default": 150,
+              "description": "meters from the shown feature within which a related feature's place counts as the same place"
+            }
+          },
+          "required": ["kind"],
+          "additionalProperties": false
+        },
         "table": {
           "type": "boolean",
           "description": "a table view of each layer's features, the dataviz rule",
@@ -450,7 +487,7 @@
       "additionalProperties": false
     },
     "FeatureCard": {
-      "description": "The details of the map's selected feature: its label, kind, severity, how long ago it was observed, and its properties, the fields its kind names first, every value drawn as text; Centre, Follow, Copy id, and Ask, which puts About <label> (<id>) in a chat's box; it follows the feature's updates and says when the feature is gone.",
+      "description": "The details of the map's selected feature: its label, kind, severity, how long ago it was observed, and its properties, the fields its kind names first, every value drawn as text; Center, Follow, Copy id, and Ask, which puts About <label> (<id>) in a chat's box; it follows the feature's updates and says when the feature is gone.",
       "type": "object",
       "properties": {
         "component": {
@@ -623,6 +660,11 @@
                   "page"
                 ],
                 "additionalProperties": false
+              },
+              "done": {
+                "type": "string",
+                "minLength": 1,
+                "description": "words shown beside the button for a few seconds once its answer has come (the row's feature changed), such as Message sent!"
               }
             },
             "required": [
